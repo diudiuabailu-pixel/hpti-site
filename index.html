@@ -6,735 +6,673 @@
 <title>HPTI · 婚乐类型指标</title>
 <style>
   :root {
-    --bg: #f3eff7;        /* 主背景 淡紫 */
-    --card: #ffffff;      /* 卡片白底 */
-    --ink: #2a2537;       /* 主文字 深紫墨 */
-    --ink-2: #645a75;     /* 次要文字 */
-    --ink-3: #a89fb8;     /* 辅助/占位 */
-    --line: #e0d7ea;      /* 分隔线 */
-    --line-2: #ede7f2;    /* 更淡的线 */
-    --accent: #8a6fc8;    /* 点缀紫(主色) */
-    --pill: #e4daf0;      /* 题号胶囊底色 */
-    --red: #c25450;       /* 提示红(柔和款) */
-    --cream: #f9f4ec;     /* 暖底(人物卡背景) */
-    --yellow: #f2cf6a;
-    --blue: #8fb2c9;
-    --pink: #e6b3b0;
-    --green: #a8c8a8;
+    --bg: #f4f1ea;
+    --ink: #0d0d0d;
+    --red: #d93636;
+    --cream: #ebe5d6;
+    --yellow: #f5d547;
+    --blue: #6b9dc4;
+    --pink: #e8a3a3;
+    --green: #8fb88f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+    font-family: 'Songti SC', 'STSongti-SC-Regular', 'Noto Serif SC', serif;
     overflow-x: hidden;
     min-height: 100vh;
-    font-size: 15px;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(217, 54, 54, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(13, 13, 13, 0.03) 0%, transparent 40%);
+    background-attachment: fixed;
   }
   .app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
 
   /* ========= 封面 ========= */
   .cover {
-    padding: 60px 24px 40px;
+    padding: 50px 28px 40px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    position: relative;
   }
-
-  .cover-top {
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--ink);
+    pointer-events: none;
+    opacity: 0.3;
+  }
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 10px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 12px;
-    color: var(--ink-2);
-    margin-bottom: 50px;
-  }
-  .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-  }
-  .brand-mark .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .title-block {
-    text-align: center;
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
     margin-top: 20px;
+  }
+  .masthead .left { font-weight: 700; }
+  .masthead .right { font-style: italic; opacity: 0.6; }
+
+  .title-block { margin-top: 70px; text-align: center; }
+  .kicker {
+    display: inline-block;
+    font-family: -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    padding: 4px 14px;
+    border: 1px solid var(--ink);
+    margin-bottom: 28px;
   }
   .main-title {
-    font-size: 48px;
-    font-weight: 800;
-    line-height: 1.1;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 0.92;
     letter-spacing: -0.02em;
-    color: var(--ink);
   }
-  .main-title .or {
+  .main-title .red {
+    color: var(--red);
+    font-style: italic;
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+  .vs {
+    font-family: 'Didot', 'Bodoni 72', serif;
+    font-style: italic;
+    font-size: 48px;
     display: block;
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--ink-3);
-    margin: 12px 0;
-    font-style: italic;
+    margin: 14px 0;
+    opacity: 0.4;
   }
-  .main-title .accent {
-    color: var(--accent);
-  }
-
   .title-en {
-    margin-top: 20px;
-    font-size: 13px;
-    color: var(--ink-3);
-    letter-spacing: 0.08em;
+    margin-top: 22px;
+    font-family: 'Didot', 'Bodoni 72', serif;
     font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    opacity: 0.55;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+    display: inline-block;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .subtitle {
-    margin-top: 26px;
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink-2);
+    margin-top: 36px;
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
     text-align: center;
-    padding: 0 10px;
+    opacity: 0.7;
   }
-  .subtitle .strike {
+  .subtitle strong {
     text-decoration: line-through;
-    opacity: 0.45;
+    opacity: 0.5;
+    font-weight: normal;
   }
 
-  /* 四维度介绍卡 */
-  .dim-preview {
-    margin-top: 36px;
-    background: var(--card);
-    border-radius: 16px;
-    padding: 18px 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  /* 封面样例人物卡展示 */
+  .cover-preview {
+    margin: 40px auto 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .dim-cell {
-    padding: 12px 8px;
-    text-align: center;
-    border-radius: 10px;
-    background: var(--bg);
+  .preview-card {
+    width: 80px;
+    height: 80px;
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(calc((var(--i) - 2) * 3deg));
   }
-  .dim-cell .letters {
-    font-family: 'SF Pro Display', -apple-system, sans-serif;
-    font-weight: 800;
-    font-size: 20px;
-    letter-spacing: 0.08em;
-    color: var(--ink);
-  }
-  .dim-cell .letters .slash { color: var(--ink-3); margin: 0 3px; font-weight: 400; }
-  .dim-cell .explain {
-    font-size: 12px;
-    color: var(--ink-2);
-    margin-top: 4px;
-  }
+  .preview-card svg { width: 70%; height: 70%; }
 
   .start-btn {
     margin-top: auto;
-    padding-top: 40px;
+    padding-top: 30px;
+    display: flex;
+    justify-content: center;
   }
   .start {
-    width: 100%;
-    background: var(--accent);
-    color: #fff;
+    background: var(--ink);
+    color: var(--bg);
     border: none;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 16px;
-    border-radius: 14px;
+    font-family: -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    padding: 18px 50px;
     cursor: pointer;
-    transition: all 0.2s;
-    font-family: inherit;
+    position: relative;
+    transition: all 0.3s;
   }
-  .start:active {
-    background: #6d54a8;
-    transform: scale(0.98);
+  .start::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid var(--ink);
+    pointer-events: none;
+    transition: all 0.3s;
   }
+  .start:active { transform: translate(2px, 2px); }
+  .start:active::after { inset: 0; }
 
   .disclaimer {
-    margin-top: 16px;
+    margin-top: 24px;
     text-align: center;
-    font-size: 11px;
-    color: var(--ink-3);
-    line-height: 1.6;
+    font-family: -apple-system, sans-serif;
+    font-size: 10px;
+    opacity: 0.4;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
   }
 
-  /* ========= 题目页 · 清新卡片风 ========= */
-  .quiz { display: none; padding: 20px 16px 40px; min-height: 100vh; }
-  .quiz.active { display: block; }
+  /* ========= 题目页 ========= */
+  .quiz { display: none; padding: 30px 28px 40px; min-height: 100vh; flex-direction: column; }
+  .quiz.active { display: flex; }
 
-  .quiz-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 4px 20px;
-  }
-  .progress-bar {
-    flex: 1;
-    height: 6px;
-    background: var(--line);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    transition: width 0.35s ease;
-  }
-  .progress-text {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-2);
-    min-width: 50px;
-    text-align: right;
-  }
-
-  .q-card {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 22px 20px;
-    margin-bottom: 16px;
-    animation: fadeIn 0.35s ease-out;
-    box-shadow: 0 1px 0 var(--line-2);
-  }
-  .q-head {
+  .quiz-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
+    align-items: baseline;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink);
   }
-  .q-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 14px;
-    background: var(--pill);
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
+  .q-num {
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 36px;
+    font-weight: 700;
   }
-  .q-tag {
-    font-size: 12px;
-    color: var(--ink-3);
+  .q-num .total { font-size: 16px; opacity: 0.4; }
+  .q-progress {
+    font-family: -apple-system, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+  }
+
+  .q-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 0;
   }
   .q-text {
-    font-size: 17px;
-    line-height: 1.55;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 18px;
+    font-size: 24px;
+    line-height: 1.5;
+    font-weight: 700;
   }
 
   .options {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
+    margin-top: 24px;
   }
   .opt {
     background: transparent;
-    border: 1px solid var(--line);
-    padding: 14px 16px;
-    font-size: 14px;
+    border: 1.5px solid var(--ink);
+    padding: 16px 20px;
+    font-family: 'Songti SC', serif;
+    font-size: 16px;
     color: var(--ink);
     cursor: pointer;
     text-align: left;
     transition: all 0.15s;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 400;
+    align-items: flex-start;
+    gap: 14px;
+    font-weight: 600;
     line-height: 1.5;
-    border-radius: 12px;
-    font-family: inherit;
   }
-  .opt:active {
-    background: var(--pill);
-    border-color: var(--accent);
-  }
-  .opt .radio {
-    width: 18px;
-    height: 18px;
-    border: 1.5px solid var(--ink-3);
-    border-radius: 50%;
-    flex-shrink: 0;
-    position: relative;
-    transition: all 0.15s;
-  }
-  .opt:active .radio {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-  .opt:active .radio::after {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    background: #fff;
-    border-radius: 50%;
-  }
+  .opt:active { background: var(--ink); color: var(--bg); }
   .opt .marker {
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--accent);
-    min-width: 14px;
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 18px;
+    opacity: 0.6;
+    min-width: 20px;
+    padding-top: 2px;
   }
-  .opt .opt-text { flex: 1; }
 
   /* ========= 加载 ========= */
   .loading { display: none; padding: 40px 28px; min-height: 100vh; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
   .loading.active { display: flex; }
   .loading-text {
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    color: var(--ink);
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 28px;
+    margin-bottom: 20px;
   }
   .loading-dots {
-    font-size: 13px;
-    color: var(--ink-2);
+    font-family: -apple-system, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
     min-height: 20px;
   }
   .load-bar {
     width: 200px;
-    height: 6px;
-    background: var(--line);
-    border-radius: 3px;
-    margin-top: 30px;
+    height: 2px;
+    background: rgba(0,0,0,0.1);
+    margin-top: 40px;
     overflow: hidden;
   }
   .load-bar-fill {
     height: 100%;
     width: 0%;
-    background: var(--accent);
-    border-radius: 3px;
+    background: var(--ink);
     animation: fill 2.2s ease-out forwards;
   }
   @keyframes fill { to { width: 100%; } }
 
   /* ========= 结果页 ========= */
-  .result { display: none; padding: 20px 16px 40px; }
+  .result { display: none; padding: 30px 24px 40px; }
   .result.active { display: block; }
 
-  .result-top {
+  .result-masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 10px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 12px;
-    color: var(--ink-2);
-    margin-bottom: 16px;
-    padding: 0 4px;
+    font-family: -apple-system, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
   }
 
-  /* 主人物卡 */
+  /* 人物卡 - 核心元素 */
   .persona-card {
-    background: var(--card);
-    border-radius: 18px;
+    margin-top: 16px;
     padding: 24px 20px 28px;
-    text-align: center;
+    background: var(--cream);
+    border: 2px solid var(--ink);
     position: relative;
     overflow: hidden;
+    text-align: center;
+  }
+  .persona-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px);
   }
   .persona-kicker {
-    font-size: 11px;
+    font-family: -apple-system, sans-serif;
+    font-size: 10px;
     letter-spacing: 0.25em;
-    color: var(--ink-3);
-    margin-bottom: 14px;
+    margin-top: 8px;
+    opacity: 0.6;
   }
 
+  /* 人物插画容器 - 沙雕手绘风 */
   .persona-figure {
-    width: 168px;
-    height: 168px;
-    margin: 0 auto 16px;
-    background: var(--cream);
-    border-radius: 50%;
+    width: 180px;
+    height: 180px;
+    margin: 14px auto 6px;
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
   }
-  .persona-figure svg { width: 130px; height: 130px; }
-  .persona-figure::after {
+  .persona-figure::before {
     content: '';
     position: absolute;
     inset: -6px;
-    border: 1px dashed var(--line);
-    border-radius: 50%;
+    border: 1px dashed var(--ink);
+    pointer-events: none;
+  }
+  .persona-figure svg {
+    width: 140px;
+    height: 140px;
+  }
+  /* 角标 */
+  .persona-corner {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 3px 8px;
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
   }
 
-  .four-code {
-    display: inline-flex;
-    padding: 8px 12px;
-    background: var(--bg);
-    border-radius: 12px;
-    margin-bottom: 10px;
+  .type-code {
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
+    margin-top: 8px;
   }
-  .four-code .letter {
-    font-family: 'SF Pro Display', -apple-system, sans-serif;
-    font-weight: 800;
-    font-size: 32px;
-    line-height: 1;
-    padding: 0 8px;
-    color: var(--ink);
-    letter-spacing: 0.02em;
-  }
-  .four-code .letter + .letter {
-    border-left: 1px solid var(--line);
-  }
-
   .type-name {
-    font-size: 34px;
-    font-weight: 800;
+    font-size: 42px;
+    font-weight: 900;
     letter-spacing: -0.01em;
-    line-height: 1.15;
-    margin: 8px 0 2px;
-    color: var(--ink);
+    line-height: 1.1;
+    margin: 6px 0 4px;
   }
   .type-name-en {
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: var(--ink-3);
+    font-family: 'Didot', serif;
     font-style: italic;
-    margin-bottom: 16px;
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    opacity: 0.5;
+    margin-bottom: 18px;
   }
-
   .slogan {
-    font-size: 16px;
-    line-height: 1.55;
-    font-weight: 600;
-    color: var(--ink);
-    padding: 16px 10px 4px;
-    border-top: 1px solid var(--line-2);
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 700;
+    padding: 18px 10px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
     margin: 0 -20px;
     padding-left: 20px;
     padding-right: 20px;
   }
-  .slogan-mark {
-    color: var(--accent);
-    font-size: 18px;
-    vertical-align: -1px;
-    font-weight: 800;
-    margin: 0 2px;
-  }
+  .slogan::before { content: '"'; color: var(--red); font-size: 24px; vertical-align: -2px; }
+  .slogan::after { content: '"'; color: var(--red); font-size: 24px; vertical-align: -2px; }
 
   .serial {
-    margin-top: 14px;
+    margin-top: 16px;
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
-    color: var(--ink-3);
-    padding: 0 4px;
-  }
-
-  /* 通用 section 卡片 */
-  .section-card {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 20px;
-    margin-top: 14px;
-  }
-  .section-card h3 {
-    font-size: 14px;
-    color: var(--ink);
-    font-weight: 700;
-    margin-bottom: 14px;
-    display: flex;
     align-items: center;
-    gap: 8px;
-  }
-  .section-card h3::before {
-    content: '';
-    width: 3px;
-    height: 14px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-
-  /* 四维度条 */
-  .dim-row {
-    display: grid;
-    grid-template-columns: 36px 1fr 36px;
-    align-items: center;
-    padding: 12px 0;
-    gap: 10px;
-    border-bottom: 1px solid var(--line-2);
-  }
-  .dim-row:last-child { border-bottom: none; }
-  .dim-side {
-    font-family: 'SF Pro Display', -apple-system, sans-serif;
-    font-weight: 800;
-    font-size: 18px;
-    text-align: center;
-    color: var(--ink-3);
-  }
-  .dim-side.active { color: var(--accent); }
-  .dim-bar-wrap {
-    position: relative;
-  }
-  .dim-bar {
-    height: 6px;
-    background: var(--line);
-    border-radius: 3px;
-    position: relative;
-    overflow: hidden;
-  }
-  .dim-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    transition: width 0.8s ease-out;
-  }
-  .dim-label-row {
-    margin-top: 4px;
-    display: flex;
-    justify-content: space-between;
+    font-family: -apple-system, sans-serif;
     font-size: 10px;
-    color: var(--ink-3);
+    letter-spacing: 0.15em;
+    opacity: 0.5;
+    padding-top: 12px;
   }
 
-  /* 分析文字 */
+  .analysis {
+    margin-top: 16px;
+    padding: 20px;
+    background: var(--bg);
+    border: 1px solid var(--ink);
+  }
+  .analysis h3 {
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--ink);
+  }
   .analysis p {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.75;
   }
-  .analysis .accent { color: var(--accent); font-weight: 700; }
+  .analysis .red-accent { color: var(--red); font-weight: 700; }
 
-  /* 证据清单 */
+  /* 行为证据清单 - MBTI式特征卡 */
+  .evidence {
+    margin-top: 16px;
+    padding: 20px;
+    background: var(--bg);
+    border: 1px solid var(--ink);
+  }
+  .evidence h3 {
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--ink);
+  }
   .evidence ul { list-style: none; }
   .evidence li {
-    font-size: 13px;
-    line-height: 1.55;
-    padding: 10px 0 10px 22px;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 8px 0 8px 26px;
     position: relative;
-    border-bottom: 1px solid var(--line-2);
-    color: var(--ink-2);
+    border-bottom: 1px dotted rgba(0,0,0,0.15);
   }
   .evidence li:last-child { border-bottom: none; }
   .evidence li::before {
     content: '✓';
     position: absolute;
     left: 0;
-    top: 10px;
-    color: var(--accent);
+    top: 8px;
+    color: var(--red);
     font-weight: 900;
-    font-size: 14px;
+    font-size: 16px;
   }
 
-  /* 数据卡 */
   .stats-grid {
+    margin-top: 16px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-top: 14px;
   }
   .stat {
-    padding: 14px;
-    background: var(--card);
-    border-radius: 12px;
-    text-align: center;
+    padding: 14px 14px;
+    border: 1px solid var(--ink);
+    background: var(--bg);
   }
   .stat .k {
-    font-size: 11px;
-    color: var(--ink-3);
-    margin-bottom: 4px;
+    font-family: -apple-system, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    opacity: 0.5;
+    margin-bottom: 6px;
   }
   .stat .v {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--ink);
+    font-size: 20px;
+    font-weight: 900;
+    font-family: 'Didot', serif;
+    font-style: italic;
   }
-  .stat .v.accent { color: var(--accent); }
+  .stat .v.red { color: var(--red); }
 
-  /* 相性图谱 */
+  .compat {
+    margin-top: 16px;
+    padding: 20px;
+    border: 1px solid var(--ink);
+    background: var(--bg);
+  }
+  .compat h3 {
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+  }
   .compat-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line-2);
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.15);
+    font-size: 14px;
   }
   .compat-row:last-child { border-bottom: none; }
-  .compat-row .tag {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--ink);
-    font-weight: 600;
-  }
+  .compat-row .tag { font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .compat-row .mini-fig {
-    width: 32px; height: 32px;
+    width: 24px; height: 24px;
+    border: 1px solid var(--ink);
     background: var(--cream);
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
   }
-  .compat-row .mini-fig svg { width: 24px; height: 24px; }
-  .compat-row .mini-code {
-    font-size: 11px;
-    color: var(--ink-3);
-    font-weight: 500;
-    margin-left: 4px;
-    letter-spacing: 0.05em;
-  }
-  .compat-row .score {
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .compat-row.good .score { color: var(--accent); }
-  .compat-row.bad .score { color: var(--ink-3); }
+  .compat-row .mini-fig svg { width: 20px; height: 20px; }
+  .compat-row.good .score { color: var(--red); font-family: 'Didot', serif; font-style: italic; font-weight: 700; }
+  .compat-row.bad .score { opacity: 0.5; font-family: 'Didot', serif; font-style: italic; }
 
-  /* 冷知识 */
   .easter-egg {
-    background: var(--ink);
-    color: #f3eff7;
-    border-radius: 14px;
+    margin-top: 16px;
     padding: 18px 20px;
+    background: var(--ink);
+    color: var(--bg);
     text-align: center;
-    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
   }
   .easter-egg .label {
-    font-size: 10px;
-    letter-spacing: 0.25em;
+    font-family: -apple-system, sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
     opacity: 0.6;
     margin-bottom: 8px;
   }
   .easter-egg .content {
-    font-size: 14px;
-    line-height: 1.5;
-    font-weight: 500;
+    font-style: italic;
   }
 
-  /* 分享区 */
   .share-block {
-    margin-top: 20px;
-    background: var(--card);
-    border-radius: 16px;
-    padding: 22px 20px;
+    margin-top: 28px;
     text-align: center;
+    padding: 24px 20px;
+    border: 1px dashed var(--ink);
   }
   .share-block p {
     font-size: 13px;
     line-height: 1.7;
-    color: var(--ink-2);
+    opacity: 0.7;
     margin-bottom: 14px;
   }
   .share-btn {
-    background: var(--accent);
-    color: #fff;
+    background: var(--red);
+    color: white;
     border: none;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 13px 32px;
-    border-radius: 12px;
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 14px 32px;
     cursor: pointer;
-    font-family: inherit;
   }
 
-  /* HUUPS钩子 */
   .huups-hook {
-    margin-top: 28px;
-    background: var(--card);
-    border-radius: 18px;
-    padding: 24px 22px;
+    margin-top: 40px;
+    padding: 30px 24px;
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
     text-align: center;
-    border: 1px solid var(--line);
+    background: var(--bg);
   }
   .huups-hook .eyebrow {
+    font-family: -apple-system, sans-serif;
     font-size: 10px;
     letter-spacing: 0.3em;
-    color: var(--accent);
+    opacity: 0.5;
     margin-bottom: 10px;
-    font-weight: 600;
   }
   .huups-hook h2 {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.3;
     margin-bottom: 8px;
-    color: var(--ink);
   }
-  .huups-hook h2 .accent { color: var(--accent); }
-  .huups-hook > p {
-    font-size: 12px;
-    color: var(--ink-2);
-    margin-bottom: 16px;
+  .huups-hook h2 .red { color: var(--red); }
+  .huups-hook p {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.6;
+    margin-bottom: 20px;
   }
   .match-preview {
     display: flex;
     justify-content: center;
-    gap: 12px;
-    margin: 18px 0 26px;
+    gap: 10px;
+    margin: 20px 0 30px;
   }
   .avatar-blur {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e0d2f0, #a890c8);
+    background: linear-gradient(135deg, #d9c5b0, #8a7866);
     filter: blur(3px);
-    opacity: 0.8;
+    opacity: 0.7;
     position: relative;
   }
   .avatar-blur::after {
     content: attr(data-score);
     position: absolute;
-    bottom: -20px;
+    bottom: -18px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 11px;
-    color: var(--accent);
+    font-family: 'Didot', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--red);
     filter: none;
     font-weight: 700;
   }
   .huups-btn {
+    display: inline-block;
     background: var(--ink);
-    color: #fff;
-    padding: 13px 36px;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 12px;
+    color: var(--bg);
+    padding: 14px 36px;
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     border: none;
     cursor: pointer;
-    font-family: inherit;
   }
 
   .retake {
-    margin-top: 20px;
+    margin-top: 24px;
     text-align: center;
   }
   .retake button {
     background: transparent;
     border: none;
+    font-family: -apple-system, sans-serif;
     font-size: 12px;
-    color: var(--ink-3);
+    letter-spacing: 0.2em;
+    opacity: 0.5;
     cursor: pointer;
     text-decoration: underline;
-    font-family: inherit;
   }
 
   .footer {
-    margin-top: 24px;
+    margin-top: 30px;
     text-align: center;
-    font-size: 10px;
-    color: var(--ink-3);
-    line-height: 1.7;
+    font-family: -apple-system, sans-serif;
+    font-size: 9px;
+    opacity: 0.3;
+    letter-spacing: 0.15em;
+    line-height: 1.8;
   }
 
+  .fade-in { animation: fadeIn 0.35s ease-out; }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* 沙雕风SVG公共样式 */
+  /* 沙雕风人物SVG公共样式 */
   .doodle * {
     stroke: var(--ink);
     stroke-width: 2.5;
@@ -744,11 +682,11 @@
   }
   .doodle .skin { fill: #f5d9c0; }
   .doodle .hair { fill: var(--ink); }
-  .doodle .cloth-a { fill: var(--red); opacity: 0.85; }
-  .doodle .cloth-b { fill: var(--yellow); opacity: 0.85; }
-  .doodle .cloth-c { fill: var(--blue); opacity: 0.85; }
-  .doodle .cloth-d { fill: var(--pink); opacity: 0.85; }
-  .doodle .cloth-e { fill: var(--green); opacity: 0.85; }
+  .doodle .cloth-a { fill: var(--red); opacity: 0.9; }
+  .doodle .cloth-b { fill: var(--yellow); opacity: 0.9; }
+  .doodle .cloth-c { fill: var(--blue); opacity: 0.8; }
+  .doodle .cloth-d { fill: var(--pink); opacity: 0.9; }
+  .doodle .cloth-e { fill: var(--green); opacity: 0.9; }
   .doodle .white { fill: #ffffff; }
 </style>
 </head>
@@ -757,63 +695,47 @@
 
   <!-- 封面 -->
   <section class="cover" id="cover">
-    <div class="cover-top">
-      <span class="brand-mark"><span class="dot"></span>HPTI · 婚乐类型指标</span>
-      <span>ISSUE № 01</span>
+    <div class="masthead">
+      <span class="left">HPTI · EST. 2026</span>
+      <span class="right">ISSUE № 01</span>
     </div>
 
     <div class="title-block">
+      <span class="kicker">HPTI · ISSUE № 01 · APR 2026</span>
       <h1 class="main-title">
-        玩咖
-        <span class="or">or</span>
-        <span class="accent">婚恋选手</span>
+        玩咖<br>
+        <span class="vs">or</span>
+        <span class="red">婚恋选手</span>
       </h1>
       <div class="title-en">Hymeneal or Play Type Indicator</div>
     </div>
 
     <p class="subtitle">
-      <span class="strike">MBTI过时了 · SBTI太杂了</span><br>
-      四个字母 · 十六种人设 · 一份对号入座
+      <strong>MBTI过时了 · SBTI太杂了</strong><br>
+      一份关于你"到底图什么乐"的鉴定<br>
+      · 8种人设 · 对号入座 · 无法反悔 ·
     </p>
 
-    <div class="dim-preview">
-      <div class="dim-cell">
-        <div class="letters"><span>H</span><span class="slash">/</span><span>P</span></div>
-        <div class="explain">婚向 / 玩向</div>
-      </div>
-      <div class="dim-cell">
-        <div class="letters"><span>F</span><span class="slash">/</span><span>C</span></div>
-        <div class="explain">热 / 冷</div>
-      </div>
-      <div class="dim-cell">
-        <div class="letters"><span>O</span><span class="slash">/</span><span>A</span></div>
-        <div class="explain">群 / 独</div>
-      </div>
-      <div class="dim-cell">
-        <div class="letters"><span>T</span><span class="slash">/</span><span>E</span></div>
-        <div class="explain">算 / 感</div>
-      </div>
-    </div>
+    <!-- 封面预览人物卡 -->
+    <div class="cover-preview" id="coverPreview"></div>
 
     <div class="start-btn">
-      <button class="start" onclick="startQuiz()">开始测试</button>
-      <p class="disclaimer">
-        16道题 · 仅供娱乐 · 结果不构成婚恋建议
-      </p>
+      <button class="start" onclick="startQuiz()">开始测试 →</button>
     </div>
+
+    <p class="disclaimer">
+      仅供娱乐 · 结果不构成婚恋建议<br>
+      测完建议发给那个"你觉得呢"的朋友
+    </p>
   </section>
 
   <!-- 题目 -->
   <section class="quiz" id="quiz">
-    <div class="quiz-top">
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="progress-text"><span id="qCurrent">0</span> / <span id="qTotal">16</span></div>
+    <div class="quiz-header">
+      <div class="q-num"><span id="qCurrent">01</span><span class="total"> / <span id="qTotal">16</span></span></div>
+      <div class="q-progress" id="qProgress">HPTI · SECTIO I</div>
     </div>
-    <div class="q-card" id="qCard">
-      <div class="q-head">
-        <span class="q-pill" id="qPill">第 1 题</span>
-        <span class="q-tag">维度已隐藏</span>
-      </div>
+    <div class="q-body">
       <div class="q-text" id="qText">加载中…</div>
       <div class="options" id="options"></div>
     </div>
@@ -821,90 +743,86 @@
 
   <!-- 加载 -->
   <section class="loading" id="loading">
-    <div class="loading-text">正在匹配你的人设</div>
-    <div class="loading-dots" id="loadingDots">分析四个维度中…</div>
+    <div class="loading-text">Analyzing...</div>
+    <div class="loading-dots" id="loadingDots">正在匹配你的人设</div>
     <div class="load-bar"><div class="load-bar-fill"></div></div>
   </section>
 
   <!-- 结果 -->
   <section class="result" id="result">
-    <div class="result-top">
-      <span class="brand-mark"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block"></span> HPTI</span>
-      <span>你的结果</span>
+    <div class="result-masthead">
+      <span>HPTI · ISSUE № 01</span>
+      <span>APR 2026</span>
     </div>
 
     <div class="persona-card">
+      <div class="persona-corner" id="rCode">HPTI-01</div>
       <div class="persona-kicker">你 · 的 · 人 · 设</div>
       <div class="persona-figure" id="rFigure"></div>
-      <div class="four-code" id="rFourCode"></div>
-      <div class="type-name" id="rName">—</div>
-      <div class="type-name-en" id="rNameEn">—</div>
-      <div class="slogan" id="rSlogan">—</div>
+      <div class="type-code" id="rTypeCode">№ 01</div>
+      <div class="type-name" id="rName">前任考古学家</div>
+      <div class="type-name-en" id="rNameEn">THE EX-ARCHAEOLOGIST</div>
+      <div class="slogan" id="rSlogan">对前任的了解 比对自己还清楚</div>
       <div class="serial">
         <span>编号 · <span id="rSerial">00000</span></span>
         <span id="rRarity">稀有度 · ★★★</span>
       </div>
     </div>
 
-    <div class="section-card">
-      <h3>四维解读</h3>
-      <div id="dimRows"></div>
+    <div class="analysis">
+      <h3>· · 人 设 剖 析 · ·</h3>
+      <p id="rAnalysis">加载中…</p>
     </div>
 
-    <div class="section-card analysis">
-      <h3>人设剖析</h3>
-      <p id="rAnalysis">—</p>
-    </div>
-
-    <div class="section-card evidence">
-      <h3>证据清单</h3>
+    <div class="evidence">
+      <h3>· · 证 据 清 单 · ·</h3>
       <ul id="evidenceList"></ul>
     </div>
 
     <div class="stats-grid">
       <div class="stat">
-        <div class="k">稀有度</div>
-        <div class="v" id="rRarityStat">—</div>
+        <div class="k">关系取向</div>
+        <div class="v" id="rAxisX">—</div>
       </div>
       <div class="stat">
-        <div class="k">人群占比</div>
-        <div class="v accent" id="rPercent">—</div>
+        <div class="k">投入强度</div>
+        <div class="v red" id="rAxisY">—</div>
       </div>
       <div class="stat">
         <div class="k">本周同类</div>
-        <div class="v" id="rSameType">—</div>
+        <div class="v" id="rSameType">12,847</div>
       </div>
       <div class="stat">
-        <div class="k">你的编号</div>
-        <div class="v accent" id="rSerial2">—</div>
+        <div class="k">你的占比</div>
+        <div class="v red" id="rPercent">3.2%</div>
       </div>
     </div>
 
-    <div class="section-card">
-      <h3>相性图谱</h3>
+    <div class="compat">
+      <h3>· · 相 性 图 谱 · ·</h3>
       <div id="compatList"></div>
     </div>
 
     <div class="easter-egg">
-      <div class="label">· COLD FACT · 冷 · 知 · 识 ·</div>
-      <div class="content" id="rEasterEgg">—</div>
+      <div class="label">· COLD FACT · 冷知识 ·</div>
+      <div class="content" id="rEasterEgg">加载中…</div>
     </div>
 
     <div class="share-block">
-      <p>把这个发给那个<br>"你觉得我是哪种"的朋友</p>
+      <p>把这个发给那个<br>"你觉得我是哪种"的朋友<br>看看TA眼里的你</p>
       <button class="share-btn" onclick="share()">保存截图 · 发朋友圈</button>
     </div>
 
     <div class="huups-hook">
       <div class="eyebrow">POWERED BY HUUPS</div>
-      <h2>和<span class="accent" id="hookType">你</span>相性最高的人<br>正在<span class="accent">这里</span></h2>
-      <p>3位同类已解锁 · 相性 ≥ 90%</p>
+      <h2>和<span class="red" id="hookType">你</span>相性最高的人<br>正在<span class="red">这里</span></h2>
+      <p>3位同类已解锁 · 相性≥90%</p>
       <div class="match-preview">
         <div class="avatar-blur" data-score="94%"></div>
         <div class="avatar-blur" data-score="92%"></div>
         <div class="avatar-blur" data-score="91%"></div>
       </div>
-      <button class="huups-btn" onclick="alert('跳转HUUPS注册页 · 赠送Silver首月')">查看匹配</button>
+      <button class="huups-btn" onclick="alert('跳转HUUPS注册页 · 赠送Silver首月')">查 · 看 · 匹 · 配</button>
     </div>
 
     <div class="retake">
@@ -920,261 +838,543 @@
 </div>
 
 <script>
-/* 沙雕风人物SVG · 同V4 */
+/* =========================================================
+   沙雕风人物SVG库
+   每个人物都用简笔线条 + 色块,故意不精致,追求"朋友画的"那种糙糙的可爱感
+   ========================================================= */
 const figures = {
-  BEAUTY: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="17" ry="19"/><path class="hair" d="M 33 28 Q 30 14 50 12 Q 70 14 67 28 Q 70 42 64 50 L 62 46 L 62 32 L 38 32 L 38 46 L 36 50 Q 30 42 33 28"/><path d="M 40 38 Q 43 35 46 38" stroke-width="2"/><path d="M 54 38 Q 57 35 60 38" stroke-width="2"/><ellipse cx="38" cy="44" rx="3" ry="2" fill="#e6b3b0" stroke-width="0"/><ellipse cx="62" cy="44" rx="3" ry="2" fill="#e6b3b0" stroke-width="0"/><path d="M 44 48 Q 50 52 56 48"/><path class="cloth-d" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><path d="M 16 30 Q 13 27 13 30 Q 13 33 16 36 Q 19 33 19 30 Q 19 27 16 30" fill="#c25450" stroke-width="1"/><path d="M 82 25 Q 79 22 79 25 Q 79 28 82 31 Q 85 28 85 25 Q 85 22 82 25" fill="#c25450" stroke-width="1"/><path d="M 88 45 Q 85 42 85 45 Q 85 48 88 51 Q 91 48 91 45 Q 91 42 88 45" fill="#c25450" stroke-width="1"/></svg>`,
-  SPEED: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="17" ry="19"/><path class="hair" d="M 32 28 Q 32 16 50 15 Q 68 16 68 28 L 70 32 L 30 32 Z"/><path d="M 25 22 L 22 30" stroke-width="2"/><path d="M 75 22 L 78 30" stroke-width="2"/><path d="M 42 35 L 38 40" stroke-width="2.5"/><path d="M 58 35 L 62 40" stroke-width="2.5"/><circle class="hair" cx="40" cy="39" r="1.5" stroke="none"/><circle class="hair" cx="60" cy="39" r="1.5" stroke="none"/><path d="M 44 48 Q 50 46 56 48"/><path class="cloth-a" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><line x1="10" y1="60" x2="25" y2="62" stroke-width="2"/><line x1="12" y1="70" x2="24" y2="70" stroke-width="2"/><line x1="75" y1="62" x2="90" y2="60" stroke-width="2"/><line x1="76" y1="70" x2="88" y2="70" stroke-width="2"/><path d="M 50 70 Q 46 64 42 68 Q 42 74 50 82 M 50 70 Q 54 64 58 68 Q 58 74 50 82" fill="#c25450" stroke-width="1.5"/></svg>`,
-  SCANNER: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="17" ry="19"/><path class="hair" d="M 33 30 Q 32 15 50 14 Q 68 15 67 30 L 65 33 L 35 33 Z"/><path d="M 38 39 L 46 37" stroke-width="2.5"/><path d="M 54 37 L 62 39" stroke-width="2.5"/><line x1="55" y1="50" x2="65" y2="48" stroke-width="1.5"/><path d="M 42 50 Q 50 51 55 50" stroke-width="2"/><path class="cloth-c" d="M 32 55 Q 35 52 50 52 Q 65 52 68 55 L 72 88 L 28 88 Z"/><line x1="15" y1="90" x2="85" y2="20" stroke-width="2.5"/><line x1="80" y1="22" x2="75" y2="78" stroke-width="1" opacity="0.5"/><path d="M 70 75 Q 65 72 68 78 Q 65 84 72 82 Q 78 84 80 78 Q 78 72 72 74 Z" fill="#8fb2c9" stroke-width="1.5"/><circle cx="74" cy="77" r="0.8" fill="#2a2537"/><path d="M 18 75 Q 13 72 16 78 Q 13 84 20 82 Q 26 84 28 78 Q 26 72 20 74 Z" fill="#a8c8a8" stroke-width="1.5" opacity="0.8"/></svg>`,
-  POOL: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="17" ry="19"/><path class="hair" d="M 33 30 Q 32 15 50 14 Q 68 15 67 30 L 65 33 L 35 33 Z"/><path d="M 40 38 L 46 38" stroke-width="2.5"/><path d="M 54 38 L 60 38" stroke-width="2.5"/><path d="M 46 50 L 54 50"/><path class="cloth-c" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><rect x="5" y="58" width="18" height="8" rx="3" fill="#f2cf6a" stroke-width="1.5"/><rect x="8" y="72" width="14" height="6" rx="2" fill="#e6b3b0" stroke-width="1.5"/><rect x="75" y="55" width="18" height="8" rx="3" fill="#8fb2c9" stroke-width="1.5"/><rect x="78" y="70" width="16" height="7" rx="2" fill="#a8c8a8" stroke-width="1.5"/><rect x="2" y="85" width="12" height="6" rx="2" fill="#c25450" stroke-width="1.5" opacity="0.7"/></svg>`,
-  GHOST: `<svg class="doodle" viewBox="0 0 100 100"><path d="M 30 25 Q 30 10 50 10 Q 70 10 70 25 L 70 80 L 62 76 L 55 82 L 45 76 L 38 82 L 30 76 Z" fill="#ffffff" stroke="#2a2537" stroke-width="2.5" opacity="0.95"/><ellipse class="hair" cx="42" cy="38" rx="3" ry="4"/><ellipse class="hair" cx="58" cy="38" rx="3" ry="4"/><path d="M 44 52 Q 50 48 56 52" stroke-width="2"/><rect x="35" y="58" width="30" height="18" rx="2" fill="#8fb2c9" stroke-width="1.5"/><rect x="38" y="62" width="14" height="3" rx="1" fill="#ffffff"/><rect x="38" y="68" width="20" height="3" rx="1" fill="#ffffff" opacity="0.6"/><text x="50" y="95" font-size="8" fill="#c25450" font-weight="900" stroke="none" text-anchor="middle">已读</text></svg>`,
-  BUDDY: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="33" rx="17" ry="19"/><path class="hair" d="M 30 28 Q 34 18 50 16 Q 66 18 70 28 L 72 30 L 28 30 Z"/><rect class="cloth-a" x="28" y="28" width="44" height="5"/><path class="cloth-a" d="M 70 30 L 80 32 L 76 34 L 70 32 Z"/><path d="M 38 38 Q 42 34 46 38" stroke-width="2"/><path d="M 54 38 Q 58 34 62 38" stroke-width="2"/><path d="M 42 46 Q 50 54 58 46" stroke-width="2.5"/><path class="cloth-b" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><path class="white" d="M 12 65 L 18 90 L 28 90 L 30 65 Z" stroke-width="2"/><line x1="20" y1="60" x2="22" y2="68" stroke-width="2"/><circle cx="18" cy="75" r="1.5" fill="#2a2537"/><circle cx="22" cy="80" r="1.5" fill="#2a2537"/><line x1="75" y1="70" x2="88" y2="55" stroke-width="3"/><ellipse class="cloth-a" cx="88" cy="53" rx="5" ry="3"/></svg>`,
-  NETLORD: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="30" rx="15" ry="17"/><path class="hair" d="M 35 25 Q 35 12 50 12 Q 65 12 65 25 L 65 28 L 35 28 Z"/><ellipse class="white" cx="42" cy="34" rx="4" ry="5"/><ellipse class="white" cx="58" cy="34" rx="4" ry="5"/><circle class="hair" cx="42" cy="35" r="2"/><circle class="hair" cx="58" cy="35" r="2"/><line x1="45" y1="45" x2="55" y2="45"/><path class="cloth-c" d="M 32 50 Q 35 47 50 47 Q 65 47 68 50 L 72 72 L 28 72 Z"/><rect x="10" y="72" width="80" height="25" fill="#2a2537" stroke-width="2"/><rect x="14" y="75" width="72" height="18" fill="#ffffff"/><rect x="18" y="80" width="25" height="3" fill="#8fb2c9" rx="1"/><rect x="48" y="85" width="25" height="3" fill="#c25450" rx="1"/><path d="M 72 10 Q 80 5 88 10" stroke="#c25450" stroke-width="2"/><path d="M 74 15 Q 80 12 86 15" stroke="#c25450" stroke-width="2"/><circle cx="80" cy="20" r="1.5" fill="#c25450"/></svg>`,
-  COUCH: `<svg class="doodle" viewBox="0 0 100 100"><path class="cloth-a" d="M 10 60 L 10 90 L 90 90 L 90 60 Q 90 55 85 55 L 15 55 Q 10 55 10 60" stroke-width="2"/><ellipse class="skin" cx="50" cy="45" rx="14" ry="16"/><path class="hair" d="M 36 40 Q 40 30 50 30 Q 60 30 64 40 L 62 44 L 38 44 Z"/><path d="M 40 46 Q 43 48 46 46" stroke-width="2"/><path d="M 54 46 Q 57 48 60 46" stroke-width="2"/><ellipse class="hair" cx="50" cy="55" rx="3" ry="2"/><path class="cloth-b" d="M 36 60 Q 50 58 64 60 L 68 80 L 32 80 Z"/><rect class="hair" x="65" y="70" width="10" height="15" rx="1"/><rect class="white" x="66" y="71" width="8" height="13"/><text x="70" y="25" font-size="12" fill="#2a2537" font-weight="900" stroke="none">z</text><text x="76" y="32" font-size="10" fill="#2a2537" font-weight="900" stroke="none" opacity="0.6">z</text></svg>`,
-  MUTE: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="33" rx="17" ry="19"/><path class="hair" d="M 33 30 Q 35 16 50 15 Q 65 16 67 30 L 65 32 L 35 32 Z"/><circle cx="38" cy="42" r="3" fill="#e6b3b0" stroke-width="0"/><circle cx="62" cy="42" r="3" fill="#e6b3b0" stroke-width="0"/><path d="M 40 38 Q 43 40 46 38" stroke-width="2"/><path d="M 54 38 Q 57 40 60 38" stroke-width="2"/><path d="M 47 48 Q 50 46 53 48"/><path class="cloth-d" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><ellipse class="skin" cx="50" cy="50" rx="6" ry="5"/><path d="M 50 75 Q 42 65 38 72 Q 38 80 50 88 Q 62 80 62 72 Q 58 65 50 75" fill="#c25450" stroke-width="2"/><text x="78" y="25" font-size="16" fill="#2a2537" font-weight="900" stroke="none">?</text><text x="15" y="30" font-size="14" fill="#2a2537" font-weight="900" stroke="none" opacity="0.5">?</text></svg>`,
-  CPA: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="18" ry="20"/><path class="hair" d="M 32 28 Q 34 18 50 17 Q 66 18 68 28 L 66 32 L 34 32 Z"/><circle class="white" cx="42" cy="38" r="5"/><circle class="white" cx="58" cy="38" r="5"/><circle cx="42" cy="38" r="5" stroke-width="2"/><circle cx="58" cy="38" r="5" stroke-width="2"/><line x1="47" y1="38" x2="53" y2="38"/><path d="M 39 38 L 45 38 M 55 38 L 61 38" stroke-width="2"/><path d="M 45 49 L 55 49"/><path class="cloth-a" d="M 32 55 Q 35 52 50 52 Q 65 52 68 55 L 72 88 L 28 88 Z"/><path class="hair" d="M 48 55 L 52 55 L 51 68 L 49 68 Z"/><rect class="cloth-b" x="65" y="60" width="20" height="25" rx="2"/><rect class="white" x="67" y="63" width="16" height="5"/><circle cx="70" cy="73" r="1.5" fill="#2a2537"/><circle cx="75" cy="73" r="1.5" fill="#2a2537"/><circle cx="80" cy="73" r="1.5" fill="#2a2537"/><text x="15" y="45" font-size="14" fill="#c25450" font-weight="900" stroke="none">$</text><text x="18" y="60" font-size="10" fill="#c25450" font-weight="900" stroke="none">%</text></svg>`,
-  PICKER: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="32" rx="17" ry="19"/><circle class="hair" cx="50" cy="15" r="8"/><path class="hair" d="M 33 30 Q 35 20 50 20 Q 65 20 67 30 L 65 32 L 35 32 Z"/><path d="M 38 38 L 48 36 M 52 36 L 62 38" stroke-width="2.5"/><path d="M 44 48 Q 50 45 56 48"/><path class="cloth-e" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><path class="white" d="M 15 60 L 45 60 L 45 85 L 15 85 Z" stroke-width="2"/><circle cx="30" cy="72" r="4"/><path d="M 26 78 L 34 78" stroke-width="1"/><text x="25" y="82" font-size="12" fill="#c25450" font-weight="900" stroke="none">×</text><rect class="cloth-a" x="60" y="65" width="25" height="20"/><text x="68" y="79" font-size="14" fill="#c25450" font-weight="900" stroke="none">×</text></svg>`,
-  URGENT: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="33" rx="17" ry="19"/><path class="hair" d="M 33 30 Q 32 15 50 14 Q 68 15 67 30 L 65 32 L 35 32 Z"/><path d="M 38 38 L 46 40" stroke-width="2.5"/><path d="M 54 40 L 62 38" stroke-width="2.5"/><path d="M 44 48 Q 50 52 56 48"/><path d="M 48 50 L 50 55 L 52 50" stroke-width="1.5"/><path d="M 72 30 L 70 38" stroke-width="2"/><path class="cloth-a" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><circle cx="75" cy="65" r="15" fill="#f2cf6a" stroke-width="2"/><line x1="75" y1="55" x2="75" y2="65" stroke-width="2"/><line x1="75" y1="65" x2="83" y2="68" stroke-width="2"/><circle cx="75" cy="65" r="1.5" fill="#2a2537"/><path d="M 62 50 Q 65 47 68 50" stroke-width="2"/><path d="M 82 50 Q 85 47 88 50" stroke-width="2"/><text x="20" y="72" font-size="18" fill="#c25450" font-weight="900" stroke="none">28</text><text x="18" y="85" font-size="10" fill="#2a2537" font-weight="700" stroke="none">岁了</text></svg>`,
-  TRUE: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="17" ry="19"/><path class="hair" d="M 33 28 Q 35 15 50 14 Q 65 15 67 28 L 65 32 L 35 32 Z"/><g stroke-width="1.5"><circle cx="42" cy="38" r="3"/><circle cx="58" cy="38" r="3"/><circle cx="42" cy="38" r="1" fill="#2a2537"/><circle cx="58" cy="38" r="1" fill="#2a2537"/><line x1="38" y1="34" x2="36" y2="32"/><line x1="62" y1="34" x2="64" y2="32"/></g><path d="M 42 48 Q 50 54 58 48" stroke-width="2.5"/><path class="cloth-d" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/><path d="M 75 45 Q 70 39 67 44 Q 67 50 75 55 Q 83 50 83 44 Q 80 39 75 45" fill="#c25450" stroke-width="1.5"/><line x1="75" y1="55" x2="75" y2="80" stroke-width="1"/><path d="M 15 25 L 16 29 L 20 29 L 17 32 L 18 36 L 15 33 L 12 36 L 13 32 L 10 29 L 14 29 Z" fill="#f2cf6a" stroke-width="1"/><path d="M 85 20 L 86 23 L 89 23 L 87 25 L 88 28 L 85 26 L 82 28 L 83 25 L 81 23 L 84 23 Z" fill="#f2cf6a" stroke-width="1"/></svg>`,
-  CAGE: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="17" ry="19"/><path class="hair" d="M 33 30 Q 32 15 50 14 Q 68 15 67 30 L 65 32 L 35 32 Z"/><path d="M 40 40 Q 42 37 45 40" stroke-width="2"/><path d="M 55 40 Q 58 37 60 40" stroke-width="2"/><path d="M 44 50 Q 50 47 56 50"/><line x1="15" y1="50" x2="15" y2="95" stroke-width="2.5"/><line x1="30" y1="50" x2="30" y2="95" stroke-width="2.5"/><line x1="10" y1="55" x2="85" y2="55" stroke-width="2"/><line x1="10" y1="85" x2="85" y2="85" stroke-width="2"/><line x1="70" y1="50" x2="70" y2="95" stroke-width="2.5"/><line x1="85" y1="50" x2="85" y2="95" stroke-width="2.5"/><path class="cloth-c" d="M 36 52 Q 40 49 50 49 Q 60 49 64 52 L 65 75 L 35 75 Z" opacity="0.7"/><circle cx="50" cy="90" r="5" stroke="#c25450" stroke-width="2" fill="none"/></svg>`,
-  LYING: `<svg class="doodle" viewBox="0 0 100 100"><path d="M 5 70 L 95 70" stroke-width="2"/><ellipse class="skin" cx="45" cy="55" rx="15" ry="13"/><path class="hair" d="M 32 50 Q 34 42 45 42 Q 56 42 58 50 L 56 54 L 34 54 Z"/><path d="M 38 54 Q 40 56 43 54" stroke-width="2"/><path d="M 50 54 Q 52 56 55 54" stroke-width="2"/><ellipse cx="45" cy="62" rx="2" ry="1" fill="#2a2537"/><path class="cloth-e" d="M 60 58 L 90 58 L 90 68 L 60 68 Z"/><line x1="88" y1="64" x2="95" y2="70" stroke-width="6" stroke-linecap="round"/><rect class="hair" x="40" y="25" width="12" height="20" rx="2"/><rect class="white" x="42" y="27" width="8" height="16"/><text x="75" y="35" font-size="14" fill="#2a2537" font-weight="900" stroke="none">z</text></svg>`,
-  MIRROR: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="33" rx="17" ry="19"/><path class="hair" d="M 33 30 Q 32 15 50 14 Q 68 15 67 30 Q 70 40 66 48 L 64 45 L 64 35 L 36 35 L 36 45 L 34 48 Q 30 40 33 30"/><path d="M 38 40 Q 42 37 46 40" stroke-width="2"/><path d="M 54 40 Q 58 37 62 40" stroke-width="2"/><path d="M 46 50 Q 50 48 54 50"/><path class="cloth-c" d="M 32 55 Q 35 52 50 52 Q 65 52 68 55 L 72 88 L 28 88 Z"/><ellipse cx="80" cy="50" rx="12" ry="15" fill="#ffffff" stroke-width="2"/><ellipse cx="80" cy="50" rx="10" ry="13" fill="none" stroke="#c25450" stroke-width="1"/><ellipse cx="80" cy="48" rx="5" ry="6" fill="#f5d9c0" stroke-width="1"/><line x1="80" y1="65" x2="80" y2="85" stroke-width="2"/><rect x="8" y="58" width="18" height="28" fill="#ffffff" stroke-width="1.5"/><text x="11" y="66" font-size="8" fill="#c25450" font-weight="900" stroke="none">×</text><text x="11" y="74" font-size="8" fill="#c25450" font-weight="900" stroke="none">×</text><text x="11" y="82" font-size="8" fill="#c25450" font-weight="900" stroke="none">×</text></svg>`,
-  EX: `<svg class="doodle" viewBox="0 0 100 100"><ellipse class="skin" cx="50" cy="35" rx="18" ry="20"/><path class="hair" d="M 32 28 Q 36 15 45 18 Q 50 10 58 16 Q 66 14 68 25 Q 66 30 65 32 L 35 32 Q 33 30 32 28 Z"/><path d="M 38 20 L 36 12 M 48 15 L 47 8 M 58 14 L 60 8"/><circle class="white" cx="43" cy="37" r="3.5"/><circle class="white" cx="57" cy="37" r="3.5"/><circle class="hair" cx="43" cy="38" r="1.5"/><circle class="hair" cx="57" cy="38" r="1.5"/><path d="M 40 42 Q 43 44 46 42 M 54 42 Q 57 44 60 42" stroke-width="1.5"/><path d="M 46 48 Q 50 46 54 48"/><path class="cloth-c" d="M 32 55 Q 35 52 50 52 Q 65 52 68 55 L 72 88 L 28 88 Z"/><circle class="white" cx="78" cy="48" r="10"/><circle cx="78" cy="48" r="10"/><line x1="85" y1="56" x2="92" y2="65" stroke-width="3.5"/><path d="M 78 47 Q 74 43 74 47 Q 74 51 78 54 Q 82 51 82 47 Q 82 43 78 47" fill="#c25450" stroke-width="1"/><rect class="hair" x="20" y="55" width="16" height="24" rx="2"/><rect class="white" x="22" y="57" width="12" height="20"/></svg>`,
+  // ① 前任考古学家 - 拿着放大镜看手机
+  EX: `<svg class="doodle" viewBox="0 0 100 100">
+    <!-- 头 -->
+    <ellipse class="skin" cx="50" cy="35" rx="18" ry="20"/>
+    <!-- 头发乱翘 -->
+    <path class="hair" d="M 32 28 Q 36 15 45 18 Q 50 10 58 16 Q 66 14 68 25 Q 66 30 65 32 L 35 32 Q 33 30 32 28 Z"/>
+    <path d="M 38 20 L 36 12 M 48 15 L 47 8 M 58 14 L 60 8"/>
+    <!-- 眼睛:盯着(黑眼圈) -->
+    <circle class="white" cx="43" cy="37" r="3.5"/>
+    <circle class="white" cx="57" cy="37" r="3.5"/>
+    <circle class="hair" cx="43" cy="38" r="1.5"/>
+    <circle class="hair" cx="57" cy="38" r="1.5"/>
+    <path d="M 40 42 Q 43 44 46 42 M 54 42 Q 57 44 60 42" stroke-width="1.5"/>
+    <!-- 嘴 -->
+    <path d="M 46 48 Q 50 46 54 48"/>
+    <!-- 身体 -->
+    <path class="cloth-c" d="M 32 55 Q 35 52 50 52 Q 65 52 68 55 L 72 88 L 28 88 Z"/>
+    <!-- 手拿放大镜 -->
+    <circle class="white" cx="78" cy="48" r="10"/>
+    <circle cx="78" cy="48" r="10"/>
+    <line x1="85" y1="56" x2="92" y2="65" stroke-width="3.5"/>
+    <!-- 放大镜里的心 -->
+    <path d="M 78 47 Q 74 43 74 47 Q 74 51 78 54 Q 82 51 82 47 Q 82 43 78 47" fill="#d93636" stroke-width="1"/>
+    <!-- 手机 -->
+    <rect class="hair" x="20" y="55" width="16" height="24" rx="2"/>
+    <rect class="white" x="22" y="57" width="12" height="20"/>
+  </svg>`,
+
+  // ② 情感精算师 - 戴眼镜拿计算器
+  CPA: `<svg class="doodle" viewBox="0 0 100 100">
+    <ellipse class="skin" cx="50" cy="35" rx="18" ry="20"/>
+    <!-- 短发整齐 -->
+    <path class="hair" d="M 32 28 Q 34 18 50 17 Q 66 18 68 28 L 66 32 L 34 32 Z"/>
+    <!-- 眼镜 -->
+    <circle class="white" cx="42" cy="38" r="5"/>
+    <circle class="white" cx="58" cy="38" r="5"/>
+    <circle cx="42" cy="38" r="5" stroke-width="2"/>
+    <circle cx="58" cy="38" r="5" stroke-width="2"/>
+    <line x1="47" y1="38" x2="53" y2="38"/>
+    <!-- 眯眼 -->
+    <path d="M 39 38 L 45 38 M 55 38 L 61 38" stroke-width="2"/>
+    <!-- 嘴(皱眉) -->
+    <path d="M 45 49 L 55 49"/>
+    <!-- 身体(西装) -->
+    <path class="cloth-a" d="M 32 55 Q 35 52 50 52 Q 65 52 68 55 L 72 88 L 28 88 Z"/>
+    <!-- 领带 -->
+    <path class="hair" d="M 48 55 L 52 55 L 51 68 L 49 68 Z"/>
+    <!-- 手拿计算器 -->
+    <rect class="cloth-b" x="65" y="60" width="20" height="25" rx="2"/>
+    <rect class="white" x="67" y="63" width="16" height="5"/>
+    <circle cx="70" cy="73" r="1.5" fill="#0d0d0d"/>
+    <circle cx="75" cy="73" r="1.5" fill="#0d0d0d"/>
+    <circle cx="80" cy="73" r="1.5" fill="#0d0d0d"/>
+    <circle cx="70" cy="78" r="1.5" fill="#0d0d0d"/>
+    <circle cx="75" cy="78" r="1.5" fill="#0d0d0d"/>
+    <circle cx="80" cy="78" r="1.5" fill="#0d0d0d"/>
+    <!-- $符号漂浮 -->
+    <text x="15" y="45" font-size="14" fill="#d93636" font-weight="900" stroke="none">$</text>
+    <text x="18" y="60" font-size="10" fill="#d93636" font-weight="900" stroke="none">%</text>
+  </svg>`,
+
+  // ③ 样品探店精 - 手里一堆购物袋
+  SAMPLE: `<svg class="doodle" viewBox="0 0 100 100">
+    <ellipse class="skin" cx="50" cy="32" rx="17" ry="19"/>
+    <!-- 长发 -->
+    <path class="hair" d="M 33 30 Q 30 15 50 13 Q 70 15 67 30 Q 70 45 66 55 L 64 52 L 63 35 L 37 35 L 36 52 L 34 55 Q 30 45 33 30"/>
+    <!-- 眼:眨眼/星星眼 -->
+    <path d="M 40 36 Q 43 33 46 36" stroke-width="2"/>
+    <g stroke-width="1.5">
+      <line x1="56" y1="32" x2="56" y2="40"/>
+      <line x1="52" y1="36" x2="60" y2="36"/>
+      <line x1="53" y1="33" x2="59" y2="39"/>
+      <line x1="59" y1="33" x2="53" y2="39"/>
+    </g>
+    <!-- 嘴(吐舌头) -->
+    <path d="M 45 46 Q 50 49 55 46"/>
+    <ellipse class="cloth-d" cx="50" cy="49" rx="3" ry="2"/>
+    <!-- 身体 -->
+    <path class="cloth-d" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 85 L 28 85 Z"/>
+    <!-- 购物袋一堆 -->
+    <rect class="cloth-a" x="10" y="60" width="14" height="20"/>
+    <path d="M 13 60 Q 13 55 17 55 Q 21 55 21 60" stroke-width="1.5"/>
+    <rect class="cloth-b" x="76" y="62" width="14" height="18"/>
+    <path d="M 79 62 Q 79 58 83 58 Q 87 58 87 62" stroke-width="1.5"/>
+    <rect class="cloth-c" x="14" y="85" width="12" height="10"/>
+    <!-- 爱心飘 -->
+    <path d="M 20 20 Q 17 17 17 20 Q 17 23 20 25 Q 23 23 23 20 Q 23 17 20 20" fill="#d93636" stroke-width="1"/>
+    <path d="M 80 28 Q 77 25 77 28 Q 77 31 80 33 Q 83 31 83 28 Q 83 25 80 28" fill="#d93636" stroke-width="1"/>
+  </svg>`,
+
+  // ④ 线上测试员 - 盯着屏幕满格WiFi
+  ONLINE: `<svg class="doodle" viewBox="0 0 100 100">
+    <ellipse class="skin" cx="50" cy="33" rx="18" ry="20"/>
+    <path class="hair" d="M 32 28 Q 34 14 50 13 Q 66 14 68 28 L 66 32 L 34 32 Z"/>
+    <!-- 呆滞眼 -->
+    <ellipse class="white" cx="42" cy="38" rx="4" ry="5"/>
+    <ellipse class="white" cx="58" cy="38" rx="4" ry="5"/>
+    <circle class="hair" cx="42" cy="39" r="2"/>
+    <circle class="hair" cx="58" cy="39" r="2"/>
+    <!-- 黑眼圈 -->
+    <path d="M 38 44 Q 42 46 46 44 M 54 44 Q 58 46 62 44" stroke-width="1" opacity="0.6"/>
+    <!-- 嘴(直线) -->
+    <line x1="45" y1="49" x2="55" y2="49"/>
+    <!-- 身体 -->
+    <path class="cloth-c" d="M 32 55 Q 35 52 50 52 Q 65 52 68 55 L 72 88 L 28 88 Z"/>
+    <!-- 笔记本电脑大大的 -->
+    <rect class="hair" x="20" y="65" width="60" height="35" rx="2"/>
+    <rect class="white" x="23" y="68" width="54" height="26"/>
+    <!-- 屏幕内容:聊天气泡 -->
+    <rect class="cloth-d" x="26" y="72" width="18" height="6" rx="2" stroke-width="1"/>
+    <rect class="cloth-b" x="56" y="80" width="18" height="6" rx="2" stroke-width="1"/>
+    <!-- WiFi信号 -->
+    <g stroke="#d93636" stroke-width="2" fill="none">
+      <path d="M 72 15 Q 80 10 88 15"/>
+      <path d="M 74 20 Q 80 17 86 20"/>
+      <circle cx="80" cy="25" r="1.5" fill="#d93636"/>
+    </g>
+  </svg>`,
+
+  // ⑤ 永生舒洋座 - 瘫在沙发上
+  SOFA: `<svg class="doodle" viewBox="0 0 100 100">
+    <!-- 沙发 -->
+    <path class="cloth-a" d="M 10 60 L 10 90 L 90 90 L 90 60 Q 90 55 85 55 L 15 55 Q 10 55 10 60" stroke-width="2"/>
+    <!-- 人瘫着 -->
+    <ellipse class="skin" cx="50" cy="45" rx="14" ry="16"/>
+    <path class="hair" d="M 36 40 Q 40 30 50 30 Q 60 30 64 40 L 62 44 L 38 44 Z"/>
+    <!-- 闭眼 -->
+    <path d="M 40 46 Q 43 48 46 46 M 54 46 Q 57 48 60 46" stroke-width="2"/>
+    <!-- 嘴微张 -->
+    <ellipse class="hair" cx="50" cy="55" rx="3" ry="2"/>
+    <!-- 身体懒 -->
+    <path class="cloth-b" d="M 36 60 Q 50 58 64 60 L 68 80 L 32 80 Z"/>
+    <!-- 手拿手机 -->
+    <rect class="hair" x="65" y="70" width="10" height="15" rx="1"/>
+    <rect class="white" x="66" y="71" width="8" height="13"/>
+    <!-- zzz -->
+    <text x="70" y="25" font-size="12" fill="#0d0d0d" font-weight="900" stroke="none">z</text>
+    <text x="76" y="32" font-size="10" fill="#0d0d0d" font-weight="900" stroke="none" opacity="0.6">z</text>
+    <text x="82" y="38" font-size="8" fill="#0d0d0d" font-weight="900" stroke="none" opacity="0.4">z</text>
+  </svg>`,
+
+  // ⑥ 柜婆婆 - 拿着相册挑人
+  COUNTER: `<svg class="doodle" viewBox="0 0 100 100">
+    <ellipse class="skin" cx="50" cy="32" rx="17" ry="19"/>
+    <!-- 发髻 -->
+    <circle class="hair" cx="50" cy="15" r="8"/>
+    <path class="hair" d="M 33 30 Q 35 20 50 20 Q 65 20 67 30 L 65 32 L 35 32 Z"/>
+    <!-- 挑剔眼 -->
+    <path d="M 38 38 L 48 36 M 52 36 L 62 38" stroke-width="2.5"/>
+    <!-- 抿嘴 -->
+    <path d="M 44 48 Q 50 45 56 48"/>
+    <!-- 身体 -->
+    <path class="cloth-e" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/>
+    <!-- 相册打开 -->
+    <path class="white" d="M 15 60 L 45 60 L 45 85 L 15 85 Z" stroke-width="2"/>
+    <path d="M 30 60 L 30 85" stroke-width="1.5"/>
+    <circle cx="22" cy="68" r="3"/>
+    <path d="M 19 75 L 25 75 M 19 78 L 25 78" stroke-width="1"/>
+    <circle cx="37" cy="68" r="3"/>
+    <path d="M 34 75 L 40 75 M 34 78 L 40 78" stroke-width="1"/>
+    <!-- 另一本书 -->
+    <rect class="cloth-a" x="60" y="65" width="25" height="20"/>
+    <line x1="65" y1="65" x2="65" y2="85" stroke-width="1.5"/>
+    <!-- 叉号 -->
+    <text x="68" y="79" font-size="14" fill="#d93636" font-weight="900" stroke="none">×</text>
+  </svg>`,
+
+  // ⑦ 滑钟情(不会表达) - 手捂嘴捂着心
+  SLOW: `<svg class="doodle" viewBox="0 0 100 100">
+    <ellipse class="skin" cx="50" cy="33" rx="17" ry="19"/>
+    <path class="hair" d="M 33 30 Q 35 16 50 15 Q 65 16 67 30 L 65 32 L 35 32 Z"/>
+    <!-- 脸红 -->
+    <circle cx="38" cy="42" r="3" fill="#e8a3a3" stroke-width="0"/>
+    <circle cx="62" cy="42" r="3" fill="#e8a3a3" stroke-width="0"/>
+    <!-- 低头眼睛 -->
+    <path d="M 40 38 Q 43 40 46 38" stroke-width="2"/>
+    <path d="M 54 38 Q 57 40 60 38" stroke-width="2"/>
+    <!-- 抿嘴小 -->
+    <path d="M 47 48 Q 50 46 53 48"/>
+    <!-- 身体 -->
+    <path class="cloth-d" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/>
+    <!-- 手捂住嘴 -->
+    <ellipse class="skin" cx="50" cy="50" rx="6" ry="5"/>
+    <!-- 大爱心在心上 -->
+    <path d="M 50 75 Q 42 65 38 72 Q 38 80 50 88 Q 62 80 62 72 Q 58 65 50 75" fill="#d93636" stroke-width="2"/>
+    <!-- 问号 -->
+    <text x="78" y="25" font-size="16" fill="#0d0d0d" font-weight="900" stroke="none">?</text>
+    <text x="15" y="30" font-size="14" fill="#0d0d0d" font-weight="900" stroke="none" opacity="0.5">?</text>
+  </svg>`,
+
+  // ⑧ 搭子型玩家 - 拿着奶茶和火锅勺
+  BUDDY: `<svg class="doodle" viewBox="0 0 100 100">
+    <ellipse class="skin" cx="50" cy="33" rx="17" ry="19"/>
+    <!-- 鸭舌帽 -->
+    <path class="hair" d="M 30 28 Q 34 18 50 16 Q 66 18 70 28 L 72 30 L 28 30 Z"/>
+    <rect class="cloth-a" x="28" y="28" width="44" height="5"/>
+    <path class="cloth-a" d="M 70 30 L 80 32 L 76 34 L 70 32 Z"/>
+    <!-- 笑眼 -->
+    <path d="M 38 38 Q 42 34 46 38" stroke-width="2"/>
+    <path d="M 54 38 Q 58 34 62 38" stroke-width="2"/>
+    <!-- 大笑 -->
+    <path d="M 42 46 Q 50 54 58 46" stroke-width="2.5"/>
+    <path class="white" d="M 45 47 Q 50 52 55 47 L 55 47 L 45 47"/>
+    <!-- 身体 -->
+    <path class="cloth-b" d="M 32 52 Q 35 49 50 49 Q 65 49 68 52 L 72 88 L 28 88 Z"/>
+    <!-- 左手:奶茶杯 -->
+    <path class="white" d="M 12 65 L 18 90 L 28 90 L 30 65 Z" stroke-width="2"/>
+    <line x1="20" y1="60" x2="22" y2="68" stroke-width="2"/>
+    <circle cx="18" cy="75" r="1.5" fill="#0d0d0d"/>
+    <circle cx="22" cy="80" r="1.5" fill="#0d0d0d"/>
+    <circle cx="25" cy="73" r="1.5" fill="#0d0d0d"/>
+    <!-- 右手:火锅勺(举着肉) -->
+    <line x1="75" y1="70" x2="88" y2="55" stroke-width="3"/>
+    <ellipse class="cloth-a" cx="88" cy="53" rx="5" ry="3"/>
+    <!-- 蒸气 -->
+    <path d="M 82 48 Q 84 44 82 40 Q 84 36 82 33" stroke-width="1.5" opacity="0.5"/>
+  </svg>`,
 };
 
+/* =========================================================
+   8个人设(用户确认的方向:沙雕冷幽默 + 具体怪称号)
+   每个都是一个"画像式人设",不是抽象标签
+   ========================================================= */
 const types = [
-  { code: 'PFOE', key: 'BEAUTY', hp:-0.7, fc: 0.8, oa: 0.75, te:-0.6,
-    zh: '万人迷', en: 'THE BEAUTY',
-    slogan: '你是见一个爱一个里 · 被爱的那个',
-    analysis: '你不是自己想撩 · <span class="accent">是撩会自己找上门</span>。走在街上有人加你微信，吃个饭服务员多送一盘，你没怎么努力，但身边总有三四个人围着转。你享受这种被追的感觉，但从不主动开口确认关系——反正一个走了还有下一个。朋友一边羡慕你一边心里骂你。',
-    evidence: ['微信好友里 · 主动加你的比例超过80%','"你最近在谈谁"是你最怕回答的问题','过去一年收到的表白 · 记不清有几次了','从不主动发"在吗" · 因为不需要'],
-    rarity: '★★★★★', percent: '2.3%',
-    egg: '你朋友圈每条点赞的异性 · 平均14个' },
-  { code: 'PFOT', key: 'SPEED', hp:-0.6, fc: 0.85, oa: 0.6, te: 0.7,
-    zh: '海王卷', en: 'THE SPEED-RUNNER',
-    slogan: '又海又卷 · 第一个月热恋 · 第二个月奔赴新战场',
-    analysis: '你是<span class="accent">有KPI的海王</span>。别人养鱼是被动等上钩，你是主动投食+数据复盘。每一段感情你都全情投入，但投入周期精确到27天。你不是花心——你是把恋爱当创业，觉得项目跑通了就该退出，再找下一个。你的朋友圈永远在"新段落"。',
-    evidence: ['前任和现任都长得一模一样','从热恋到厌倦的平均周期 · 27天','"这次是认真的"你说过不下5次','手机备忘录里有"下一个要找的类型"'],
-    rarity: '★★★★', percent: '4.1%',
-    egg: '你朋友圈出现新头像情侣合照的频率 · 每季一次' },
-  { code: 'PFAE', key: 'NETLORD', hp:-0.4, fc: 0.7, oa:-0.5, te:-0.6,
-    zh: '网恋王', en: 'THE ONLINE WARLORD',
-    slogan: '线上横着走 · 线下像新生',
-    analysis: '你是Soul十级、豆瓣情感版铁粉、某陌生人App的老玩家。屏幕后你妙语连珠、情感专家附体，但一旦约线下<span class="accent">你就变成了另一个物种</span>——手心冒汗、话都不会说、见完emo三个月。你不是想谈恋爱 · 你是想体验"被喜欢"这件事，但不想真的见到人。',
-    evidence: ['"X位新人喜欢你"你每款App都收到过','线上聊得热火朝天 · 见面自动关机','AI男友/女友的付费会员你续过','"下次见"是你对陌生人说过最多次的谎'],
-    rarity: '★★★★', percent: '8.5%',
-    egg: '你和AI的聊天时长 · 是和真人相处时长的3.2倍' },
-  { code: 'PFAT', key: 'EX', hp:-0.2, fc: 0.55, oa:-0.4, te: 0.5,
-    zh: '前任党', en: 'THE EX-STALKER',
-    slogan: '"删干净了" · 是你这辈子说过最大的谎',
-    analysis: '你不是没走出来 · <span class="accent">你是把走不出来经营成了一门手艺</span>。你手机小号的数量和前任的数量一致。你能画出TA工作过三家公司的平面图，但说不清自己本科选修过什么。别人问你"过得还好吗"你说还好 · 其实你刚刷完TA的朋友圈第47遍。',
-    evidence: ['"TA有没有找新的" · 比"今晚吃啥"想得更频繁','看到身高体型像TA的人会下意识避开','新对象需要先过"和TA对比"流程','你上次发朋友圈 · 是发给TA看的'],
-    rarity: '★★★★', percent: '3.8%',
-    egg: '你今年小号翻前任朋友圈的次数 · 比工作打卡还勤' },
-  { code: 'PCOE', key: 'SCANNER', hp:-0.7, fc:-0.6, oa: 0.65, te:-0.4,
-    zh: '钓鱼佬', en: 'THE FISHER',
-    slogan: '有鱼没鱼 · 甩一杆子',
-    analysis: '你是<span class="accent">佛系海王</span>。不主动投食、不发动攻势、不在意上钩——你只是随手把饵撒下去，收一波是一波。朋友说你渣，你真心觉得自己没用力。你就是喜欢看见池子里有人、看见消息框闪——至于要不要见面 · 改天再说。',
-    evidence: ['同时挂着3-5条"有一搭没一搭"的线','从不主动约见面 · 但也不拒绝','"我最近有点忙"是你回复率最高的模板','朋友圈三天可见 · 但对几个人全部可见'],
-    rarity: '★★★', percent: '7.4%',
-    egg: '你同时挂着的聊天 · 3.8条 · 全靠对方推进' },
-  { code: 'PCOT', key: 'POOL', hp:-0.5, fc:-0.7, oa: 0.85, te: 0.3,
-    zh: '试吃精', en: 'THE SAMPLE HOARDER',
+  {
+    key: 'EX',
+    x: -0.5, y: 0.9,
+    code: 'HPTI-01',
+    zh: '前任党',
+    en: 'THE EX-STALKER',
+    slogan: '删干净了 · 是你这辈子说过最大的谎',
+    analysis: '你不是没走出来，你是<span class="red-accent">把走不出来经营成了一门手艺</span>。你手机小号的数量和前任的数量一致。你能画出TA工作过三家公司的平面图，但说不清自己本科选修过什么。别人问你"过得还好吗"你说还好，其实你刚刷完TA的朋友圈第47遍。',
+    evidence: [
+      '"TA有没有找新的" · 比"今晚吃什么"想得更频繁',
+      '看到身高体型像TA的人会下意识快速走过去',
+      '新对象需要先通过"和TA的对比"流程',
+      '你上次在朋友圈发的动态 · 是发给TA看的',
+    ],
+    axis: ['无法走出', '深度沉溺'],
+    rarity: '★★★★',
+    percent: '3.8%',
+    egg: '你今年小号翻前任朋友圈的次数 · 比工作打卡还勤',
+  },
+  {
+    key: 'CPA',
+    x: 0.65, y: 0.75,
+    code: 'HPTI-02',
+    zh: '精算佬',
+    en: 'THE FEELING CPA',
+    slogan: '算得太清楚 · 反而没人敢接你的单',
+    analysis: '你的Excel择偶表有17列：身高/户口/父母负债/宠物兼容性……你把感情做成了<span class="red-accent">投资决策模型</span>，还自信觉得这叫"成熟"。但算盘打到最后你才发现：ROI太低的没人愿意做、ROI太高的看不上你。你不是找不到对的人——你是把自己活成了一间审核过严的银行。',
+    evidence: [
+      '朋友把相亲对象截图发给你做"尽调"',
+      '说过"边际效用""沉没成本""机会成本"这三个词里的任意一个',
+      '约会前会先Google对方公司最新财报',
+      '分手理由排行榜第一 · "不合适"',
+    ],
+    axis: ['精密计算', '排斥感性'],
+    rarity: '★★★',
+    percent: '5.2%',
+    egg: '你最近被朋友发来做尽调的相亲对象 · 本月第4个',
+  },
+  {
+    key: 'SAMPLE',
+    x: -0.85, y: 0.35,
+    code: 'HPTI-03',
+    zh: '试吃精',
+    en: 'THE SAMPLE HOARDER',
     slogan: '每一口都尝 · 一口都不咽',
-    analysis: '你微信里有"美食搭子""看展组""周末局"——成员重叠度90% · 全是暧昧对象。每个人都聊得不咸不淡，每个人都<span class="accent">差那么一点意思</span>。你觉得自己很谨慎，其实你就是Costco式恋爱——什么都要尝一口 · 什么都不肯买单。',
-    evidence: ['同时保持"友达以上"关系≥3个','每个暧昧对象都有一家专属的"我们常去的店"','朋友圈从不发带人脸的合照','"我单身"你说得越来越心虚'],
-    rarity: '★★★★', percent: '7.1%',
-    egg: '你此刻置顶的暧昧对象 · 3.4个 · 没一个能记住你生日' },
-  { code: 'PCAE', key: 'GHOST', hp:-0.3, fc:-0.85, oa:-0.5, te:-0.6,
-    zh: '鬼魂党', en: 'THE GHOST',
-    slogan: '秒读不回 · 三天后发"在吗"',
-    analysis: '你不是不爱 · <span class="accent">你是情感节能模式</span>。消息秒读不回，因为你怕显得太闲；约会不主动，因为你想保持神秘。结果就是对方真的以为你消失了。你永远在关系的某种模糊状态里漂着 · 既不想承诺 · 又舍不得断。',
-    evidence: ['最长的一次消息不回 · 72小时','你突然出现后第一句话 · "在吗"','对"你是不是对我没感觉"的回复 · "没有啊"','主动联系人的频率 · 一个月一次'],
-    rarity: '★★★', percent: '9.2%',
-    egg: '你被对方删过至少一次 · 后来又加回来了' },
-  { code: 'PCAT', key: 'BUDDY', hp:-0.65, fc:-0.4, oa:-0.5, te: 0.45,
-    zh: '搭子怪', en: 'THE EVERYTHING-BUDDY',
-    slogan: '搭子六个 · 对象零个',
-    analysis: '吃饭搭子、运动搭子、看展搭子、哭穷搭子、失眠搭子——<span class="accent">唯独没有一个对象</span>。你把亲密关系外包给了不同的人 · 每人承担一部分伴侣功能。你美其名曰"高效""不被绑定" · 但深夜你心里清楚：把他们加起来 · 就是一个你不敢承认自己想要的男/女朋友。',
-    evidence: ['手机里的"搭子群"超过6个','"要不要一起XX"是你一周说最多的话','从没和同一个搭子做过两件以上的事','"我单身但不急" · 你骗自己骗了很久'],
-    rarity: '★★★', percent: '9.8%',
-    egg: '你最熟的吃饭搭子 · 不知道TA父母在哪个城市' },
-  { code: 'HFOE', key: 'TRUE', hp: 0.6, fc: 0.8, oa: 0.3, te:-0.75,
-    zh: '真心党', en: 'THE BELIEVER',
-    slogan: '别人都在玩 · 你还在相信',
-    analysis: '在这个大家都在游戏的时代 · 你是<span class="accent">最稀有的那一种</span>——你没放弃、也没变坏。你相信会有一个对的人出现，然后一切都对了。你愿意为爱情付出、为对方改变、相信对方说的每一句话。朋友们一边笑你天真、一边偷偷羡慕。',
-    evidence: ['朋友对你的评价 · "还相信爱情"','被伤过很多次 · 但每一次都还是全心投入','你的择偶第一条 · "感觉要对"','"这次一定是真的"你每次都信'],
-    rarity: '★★★★★', percent: '2.1%',
-    egg: '你此刻仍相信爱情的程度 · 94%' },
-  { code: 'HFOT', key: 'CPA', hp: 0.75, fc: 0.65, oa: 0.4, te: 0.9,
-    zh: '精算佬', en: 'THE FEELING CPA',
-    slogan: '算得太清楚 · 没人敢接你的单',
-    analysis: '你Excel择偶表17列：身高/户口/父母负债/宠物兼容性 · 你把感情做成了<span class="accent">投资决策模型</span> · 还自信觉得这叫"成熟"。朋友约会前都找你做尽调。但算盘打到最后：ROI低的看不上、ROI高的看不上你。你不是找不到对的人 · 是把自己活成了一间审核过严的银行。',
-    evidence: ['朋友把相亲对象截图发给你做"尽调"','说过"沉没成本""边际效用"形容感情','约会前会Google对方公司最新财报','分手理由排行榜第一 · "不合适"'],
-    rarity: '★★★', percent: '5.2%',
-    egg: '你最近帮朋友做尽调的相亲对象 · 本月第4个' },
-  { code: 'HFAE', key: 'MUTE', hp: 0.4, fc: 0.75, oa:-0.6, te:-0.85,
-    zh: '哑炮', en: 'THE MUTED FIRECRACKER',
-    slogan: '心里放烟花 · 脸上挂扑克',
-    analysis: '你是<span class="accent">把心动憋成内伤</span>的人。对方每一个动作你都在心里回放三遍，嘴上说的永远是"还好"。你错过的每一次都是因为在确认"TA是不是也有意思"——然后直到TA结婚你才确认。最近一次主动牵手 · 初中毕业典礼。',
-    evidence: ['暗恋最久的人 · 至今不知道你存在','"我可能喜欢你" · 在草稿箱躺了6个月','被表白时的标准回复 · "让我想想"','你的"想想"·通常想到对方结婚'],
-    rarity: '★★★★★', percent: '2.9%',
-    egg: '你喜欢一个人最长持续时间 · 4年7个月 · 对方至今不知情' },
-  { code: 'HFAT', key: 'URGENT', hp: 0.55, fc: 0.9, oa:-0.3, te: 0.85,
-    zh: '结婚急症', en: 'THE URGENT',
-    slogan: '28岁生日那天 · 开始倒计时',
-    analysis: '你不是真的想结婚 · <span class="accent">你是不想再被问为什么不结婚</span>。家里的压力、同事的婚礼、朋友圈的孕照——每一件都在给你的时钟上发条。你最近两年所有的决定都围绕着"这个人能结婚吗" · 至于TA是不是你爱的 · 再说。',
-    evidence: ['手机相册里有"相亲对象"专属文件夹','算过自己生几个孩子来得及','对方第二次见面问彩礼 · 你不尴尬','"不合适的别浪费时间" · 你每个月说一次'],
-    rarity: '★★★', percent: '6.7%',
-    egg: '你相亲的节奏 · 稳定每月2位' },
-  { code: 'HCOE', key: 'LYING', hp: 0.4, fc:-0.7, oa: 0.3, te:-0.5,
-    zh: '躺平待缘', en: 'THE FLAT-LYING',
-    slogan: '缘分来了就接 · 不来就算',
-    analysis: '你不是没要求 · <span class="accent">你只是不想努力</span>。你相信命运、相信时机、相信"该来的会来"——但你从不出门。你的感情观是东方哲学 · 你的生活方式是能量守恒。你想谈但懒得动 · 于是所有缘分都在你家门口绕过。',
-    evidence: ['上次主动约人 · 2个月前 · 还迟到了20分钟','交友软件下载了又删、删了又下','"单身挺好" · 其实心里是急的','"如果有合适的介绍给我"说了100遍 · 从不配合'],
-    rarity: '★★', percent: '10.4%',
-    egg: '你本月主动发出的约会邀请 · 0次' },
-  { code: 'HCOT', key: 'PICKER', hp: 0.85, fc:-0.5, oa: 0.35, te: 0.75,
-    zh: '挑剔党', en: 'THE NITPICKER',
+    analysis: '你微信里有"美食搭子群""看展组""周末局"——成员重叠度90%，全是暧昧对象。每个人都聊得不咸不淡，每个人都<span class="red-accent">差那么一点意思</span>。你觉得自己很谨慎，其实你就是Costco式恋爱——什么都要尝一口，什么都不肯买单。',
+    evidence: [
+      '同时在和至少3个人保持"友达以上"',
+      '每个暧昧对象都有一家专属的"我们常去的店"',
+      '朋友圈从不发带人脸的合照',
+      '"我单身" 你说得越来越心虚',
+    ],
+    axis: ['多线作战', '浅度试探'],
+    rarity: '★★★★',
+    percent: '7.1%',
+    egg: '你此刻微信置顶的暧昧对象 · 3.4个 · 没一个能记住你生日',
+  },
+  {
+    key: 'ONLINE',
+    x: -0.3, y: -0.5,
+    code: 'HPTI-04',
+    zh: '网恋王',
+    en: 'THE ONLINE WARLORD',
+    slogan: '线上横着走 · 线下像新生',
+    analysis: '你是Soul十级、豆瓣情感板块铁粉、某陌生人软件的老玩家。屏幕后你妙语连珠、情感专家附体，但一旦约线下<span class="red-accent">你就变成了另一个物种</span>——手心冒汗、话都不会说、见完emo三个月。你不是想谈恋爱，你是想体验"被喜欢"这件事，但不想真的见到人。',
+    evidence: [
+      '"今天有X位新朋友喜欢你" · 你每款App都收到过',
+      '线上聊得热火朝天 · 见面自动关机',
+      'AI男友/女友的付费会员你续过至少一个月',
+      '"下次见" 是你对陌生人说过最多次的谎',
+    ],
+    axis: ['虚拟豪爽', '现实社恐'],
+    rarity: '★★★★',
+    percent: '8.5%',
+    egg: '你和AI的聊天时长 · 是和真人相处时长的3.2倍',
+  },
+  {
+    key: 'SOFA',
+    x: 0.45, y: -0.85,
+    code: 'HPTI-05',
+    zh: '沙发怪',
+    en: 'THE COUCH POTATO',
+    slogan: '谈恋爱太累 · 我和沙发更配',
+    analysis: '你不是没需求，你是<span class="red-accent">觉得出门找对象的成本超出了预期收益</span>。缘分是一种你相信但从不出门寻找的东西。朋友叫你组局你说"累"，其实你只是不想从沙发上站起来。你最近一次主动约人是2个月前——还迟到了20分钟。',
+    evidence: [
+      '朋友组局的回复自动预置 · "下次"',
+      '"一个人也挺好"说了365天 · 你已经开始信了',
+      '手机里堆着3个没回的饭局邀请',
+      '本月你主动约过的人 · 0个',
+    ],
+    axis: ['能量守恒', '零度投入'],
+    rarity: '★★',
+    percent: '11.2%',
+    egg: '你上次心动的对象 · 外卖骑手 · 因为他上门了',
+  },
+  {
+    key: 'COUNTER',
+    x: 0.9, y: -0.1,
+    code: 'HPTI-06',
+    zh: '挑剔党',
+    en: 'THE NITPICKER',
     slogan: '不是没对象 · 是没一个够格的',
-    analysis: '你坐在一个无形的柜台后面 · 每一个走过来的人你都<span class="accent">翻来覆去找毛病</span>。身高差3cm、笑起来牙不齐、学历差半档。你把"宁缺毋滥"挂嘴边，但其实是用高标准给自己的懒惰找借口。你不是在等对的人 · 是在等一个不存在的人。',
-    evidence: ['给所有朋友做过"这个人不合适"劝退','收到的相亲微信 · 一半没开过对话框','"我其实要求不高" · 你说过100遍','最近一次动心 · 没有印象了'],
-    rarity: '★★★★', percent: '6.7%',
-    egg: '你主动回复相亲对象的比例 · 不到30%' },
-  { code: 'HCAE', key: 'CAGE', hp: 0.5, fc:-0.65, oa:-0.6, te:-0.55,
-    zh: '恐婚兽', en: 'THE CAGED',
-    slogan: '想结 · 但一想到就窒息',
-    analysis: '你不是不想结婚 · <span class="accent">你是同时想结和不想结</span>。向往稳定的家 · 恐惧稳定的重量。你见过太多婚姻的样子——没见过一种是你想要的。每次恋爱走到"该不该更近一步"的时候 · 你就开始退。',
-    evidence: ['收藏过"离婚冷静期"的文章不下10篇','对方一说"见家长"你就找借口拖延','朋友结婚你说"真好" · 心里想"他们完了"','和对象的关系 · 停在"稳定但没进展"已经2年'],
-    rarity: '★★★★', percent: '7.8%',
-    egg: '你此刻正在的关系 · 已经"差不多可以结了"一年半' },
-  { code: 'HCAT', key: 'MIRROR', hp: 0.7, fc:-0.55, oa:-0.5, te: 0.6,
-    zh: '完美主义隐士', en: 'THE PERFECTIONIST',
-    slogan: '宁缺毋滥 · 高到自己都过不了',
-    analysis: '你的择偶标准是一张<span class="accent">勾不完的清单</span>——长得好的不稳定、稳定的不有趣、有趣的不上进。你不是挑剔、你是在守卫一种自己也说不清的"对的感觉"。你愿意等、也习惯了等——等到最后 · 你发现连自己都不够格。',
-    evidence: ['择偶清单的条目 · 超过15项','"他/她要是再XX一点就好了"你常说','"不将就"是你朋友圈最高频的词','最近三年 · 没有过任何一次"心动持续超过一周"'],
-    rarity: '★★★★', percent: '5.5%',
-    egg: '你的择偶清单自己对照 · 能打70分就不错了' },
+    analysis: '你坐在一个无形的柜台后面，每一个走过来的人你都<span class="red-accent">翻来覆去找毛病</span>：身高差3cm、笑起来牙不齐、学历差半档、属相不和。你把"宁缺毋滥"挂嘴边，但实际上是用高标准给自己的懒惰找借口。你不是在等对的人——你是在等一个不存在的人。',
+    evidence: [
+      '给身边所有朋友做过"这个人不合适"的劝退',
+      '收到的相亲微信 · 一半没开过对话框',
+      '"我其实要求不高" · 你说过一百遍',
+      '最近一次动心 · 没有印象了',
+    ],
+    axis: ['高标低行', '永远在等'],
+    rarity: '★★★★',
+    percent: '6.7%',
+    egg: '你主动回复相亲对象的比例 · 不到30%',
+  },
+  {
+    key: 'SLOW',
+    x: 0.35, y: 0.25,
+    code: 'HPTI-07',
+    zh: '哑炮',
+    en: 'THE MUTED FIRECRACKER',
+    slogan: '心里放烟花 · 脸上挂扑克',
+    analysis: '你是那种<span class="red-accent">把心动憋成内伤</span>的人。对方每一个动作你在心里回放三遍，嘴上说的永远是"还好"。你错过的每一次都是因为你在确认"TA是不是也有意思"——然后直到TA结婚，你才确认。最近一次主动牵手是初中毕业典礼。',
+    evidence: [
+      '暗恋最久的人 · 至今不知道你存在',
+      '"我可能喜欢你" · 这句话在草稿箱躺了半年',
+      '被表白时的标准回复 · "让我想想"',
+      '你的"想想" · 通常想到对方结婚为止',
+    ],
+    axis: ['真心难说', '错过专业户'],
+    rarity: '★★★★★',
+    percent: '2.9%',
+    egg: '你喜欢一个人最长持续时间 · 4年7个月 · 对方至今不知情',
+  },
+  {
+    key: 'BUDDY',
+    x: -0.65, y: -0.2,
+    code: 'HPTI-08',
+    zh: '搭子怪',
+    en: 'THE EVERYTHING-BUDDY',
+    slogan: '搭子六个 · 对象零个',
+    analysis: '吃饭搭子、运动搭子、看展搭子、哭穷搭子、失眠搭子——<span class="red-accent">唯独没有一个对象</span>。你把亲密关系外包给了不同的人，每人承担一部分伴侣功能。你美其名曰"高效"、"不被绑定"，但深夜你心里清楚：把他们加起来，就是一个你不敢承认自己想要的男/女朋友。',
+    evidence: [
+      '手机里的"搭子群" · 超过6个',
+      '"要不要一起XX" · 是你一周说最多的话',
+      '从没和同一个搭子做过两件以上的事',
+      '"我单身但不急" · 你骗自己骗了很久',
+    ],
+    axis: ['分布式恋爱', '责任外包'],
+    rarity: '★★★',
+    percent: '9.8%',
+    egg: '你最熟的吃饭搭子 · 你不知道TA父母在哪个城市',
+  },
 ];
 
-/* 题库 · 16题 */
+/* =========================================================
+   题库(保持V2年轻人语境 · 16题核心版)
+   ========================================================= */
 const questions = [
-  { text: '对象超过5小时没回消息，说自己睡着了，你会怎么想?',
+  { text: '<b>周五晚上十点</b>，刚下班洗完澡，微信有3条消息在闪。你第一时间打开的是——',
     options: [
-      { t: '不可能睡5小时 · 也许TA瞒了我',       dhp: 0.2, dfc: 0.3, doa:-0.3, dte: 0.8 },
-      { t: '在信任和怀疑之间摇摆',               dhp: 0.3, dfc: 0.1, doa:-0.1, dte: 0.2 },
-      { t: '也许今天TA真的不太舒服',             dhp: 0.5, dfc: 0.4, doa:-0.2, dte:-0.7 },
-      { t: '不奇怪 · 我其实也不太在意',           dhp:-0.3, dfc:-0.6, doa: 0.4, dte: 0.2 },
+      { t: '公司那个总想加你好友的同事', dx: -0.8, dy: -0.3 },
+      { t: '最近在聊但还没见过面的那个', dx: -0.6, dy: 0.6 },
+      { t: '点外卖的骑手来电', dx: 0, dy: -0.8 },
+      { t: '妈妈发的"在干嘛"', dx: 0.7, dy: 0.2 },
     ]},
-  { text: '我做事常常有计划，____',
+  { text: '<b>抖音刷到</b>一个视频说"高质量单身远胜低质量恋爱"，评论区两万赞。你的反应是——',
     options: [
-      { t: '然而计划不如变化快',                 dhp:-0.2, dfc: 0.3, doa: 0.1, dte:-0.6 },
-      { t: '有时能完成 · 有时不能',              dhp: 0.1, dfc: 0.0, doa: 0.0, dte: 0.1 },
-      { t: '我讨厌被打破计划',                   dhp: 0.4, dfc: 0.2, doa:-0.3, dte: 0.8 },
-      { t: '我从来不做计划 · 走一步算一步',       dhp:-0.5, dfc:-0.3, doa: 0.3, dte:-0.8 },
+      { t: '不点赞但深以为然地划走', dx: 0.3, dy: -0.7 },
+      { t: '转给正在恋爱的朋友 让TA看看', dx: -0.5, dy: 0.3 },
+      { t: '看完评论区爽了但还是想谈', dx: 0.6, dy: 0.4 },
+      { t: '先点赞 · 后面有机会还是会下头', dx: -0.3, dy: 0.2 },
     ]},
-  { text: '周五晚上十点，微信有3条消息在闪，你最先打开的是——',
+  { text: '<b>深夜两点emo</b>，你最可能做的事是——',
     options: [
-      { t: '公司那个总想加你的同事',             dhp:-0.4, dfc: 0.1, doa: 0.6, dte: 0.3 },
-      { t: '最近在聊但没见过面的',               dhp:-0.3, dfc: 0.7, doa: 0.5, dte:-0.3 },
-      { t: '外卖骑手的电话',                    dhp: 0.1, dfc:-0.7, doa:-0.5, dte: 0.0 },
-      { t: '妈妈发来"在干嘛"',                   dhp: 0.6, dfc: 0.0, doa:-0.4, dte: 0.3 },
+      { t: '翻以前某个人的朋友圈', dx: -0.2, dy: 0.9 },
+      { t: '发消息给当下在聊的人 · 不一定谁', dx: -0.9, dy: 0.3 },
+      { t: '和AI聊天 · 它比人好对付', dx: -0.3, dy: -0.6 },
+      { t: '点一杯奶茶吃完睡觉', dx: 0.1, dy: -0.8 },
     ]},
-  { text: '抖音刷到"高质量单身胜过低质量恋爱"，你的反应——',
+  { text: '<b>七夕那天</b>，你最可能刷到自己停下来看完的内容是——',
     options: [
-      { t: '不点赞但深以为然地划走',             dhp:-0.1, dfc:-0.5, doa:-0.4, dte: 0.5 },
-      { t: '转给正在恋爱的朋友',                 dhp:-0.3, dfc: 0.4, doa: 0.5, dte: 0.2 },
-      { t: '看完爽了但还是想谈',                 dhp: 0.6, dfc: 0.5, doa: 0.2, dte:-0.2 },
-      { t: '先点赞 · 有机会还是会下头',           dhp:-0.4, dfc: 0.2, doa: 0.5, dte:-0.2 },
+      { t: '"为什么我越来越不想谈恋爱"', dx: 0.3, dy: -0.7 },
+      { t: '"如何识破一个海王"', dx: 0.6, dy: 0.7 },
+      { t: '"适合情侣去的小众店"（虽然单身）', dx: 0.5, dy: 0.4 },
+      { t: '完全没刷到 · 七夕跟我有啥关系', dx: -0.2, dy: -0.8 },
     ]},
-  { text: '深夜两点emo，你最可能做的事——',
+  { text: '和一个<b>刚认识不久的异性</b>去奶茶店，TA主动要帮你点。你——',
     options: [
-      { t: '翻某个人的朋友圈',                   dhp: 0.2, dfc: 0.6, doa:-0.4, dte: 0.5 },
-      { t: '发消息给当下在聊的 · 不一定谁',       dhp:-0.7, dfc: 0.3, doa: 0.8, dte:-0.2 },
-      { t: '和AI聊天 · 它比人好对付',            dhp:-0.2, dfc:-0.3, doa:-0.6, dte:-0.2 },
-      { t: '点奶茶吃完睡觉',                     dhp: 0.0, dfc:-0.7, doa:-0.5, dte: 0.1 },
+      { t: '顺势让TA点 · 看TA记不记得我上次说的', dx: 0.2, dy: 0.7 },
+      { t: '说"我自己来" · 这种事不想欠人情', dx: 0.3, dy: -0.5 },
+      { t: '让TA点 · 但心里已经算好这杯多少钱', dx: 0.7, dy: 0.6 },
+      { t: '"那我点你的" · 互相来一下', dx: -0.5, dy: 0.3 },
     ]},
-  { text: '认识不久的异性去奶茶店，TA主动帮你点，你——',
+  { text: '<b>朋友临时叫你去场子</b>，有异性会参加。你默认的动作是——',
     options: [
-      { t: '顺势让TA点 · 看TA记不记得我上次说的', dhp: 0.4, dfc: 0.5, doa: 0.0, dte: 0.6 },
-      { t: '"我自己来" · 这种事不想欠人情',       dhp: 0.3, dfc:-0.3, doa:-0.5, dte: 0.4 },
-      { t: '让TA点 · 心里已经算好这杯多少钱',     dhp: 0.7, dfc: 0.2, doa:-0.2, dte: 0.8 },
-      { t: '"那我点你的" · 互相来一下',           dhp:-0.4, dfc: 0.4, doa: 0.5, dte:-0.3 },
+      { t: '先问有谁 · 有合适的再去', dx: -0.7, dy: 0.5 },
+      { t: '直接去 · 反正人多热闹', dx: -0.5, dy: -0.3 },
+      { t: '说今天累了 · 其实怕尴尬', dx: 0.2, dy: -0.7 },
+      { t: '去 · 但只跟熟人一桌坐着', dx: 0.3, dy: 0 },
     ]},
-  { text: '朋友临时叫你去场子，有异性参加，你——',
+  { text: '<b>最近一条朋友圈</b>，你最可能发的是——',
     options: [
-      { t: '先问有谁 · 合适的再去',              dhp: 0.3, dfc: 0.3, doa: 0.4, dte: 0.7 },
-      { t: '直接去 · 反正人多热闹',              dhp:-0.4, dfc: 0.5, doa: 0.8, dte:-0.4 },
-      { t: '说累 · 其实怕尴尬',                  dhp: 0.2, dfc:-0.7, doa:-0.8, dte:-0.1 },
-      { t: '去 · 但只跟熟人一桌',                dhp: 0.4, dfc:-0.2, doa:-0.4, dte: 0.2 },
+      { t: '没发 · 一个季度没发了', dx: 0.3, dy: -0.7 },
+      { t: '晒了一张看上去"单身且快乐"的照片', dx: -0.4, dy: 0.4 },
+      { t: '转了一篇"人间清醒"的文章', dx: 0.5, dy: -0.2 },
+      { t: '和搭子们的合照 · 但没@任何人', dx: -0.6, dy: -0.1 },
     ]},
-  { text: '最近一条朋友圈，你最可能发的是——',
+  { text: '最能形容你<b>现在生活状态</b>的是——',
     options: [
-      { t: '没发 · 一个季度没发',                dhp: 0.2, dfc:-0.5, doa:-0.4, dte: 0.3 },
-      { t: '晒"单身且快乐"的照片',                dhp:-0.2, dfc: 0.3, doa: 0.5, dte:-0.3 },
-      { t: '转"人间清醒"的文章',                  dhp: 0.5, dfc:-0.2, doa:-0.2, dte: 0.6 },
-      { t: '和搭子的合照 · 但没@任何人',          dhp:-0.5, dfc: 0.0, doa: 0.3, dte: 0.0 },
+      { t: '吃饭搭子、运动搭子、看展搭子 · 就是没对象', dx: -0.7, dy: -0.2 },
+      { t: '没搭子也没对象 · 一个人也挺好', dx: 0.3, dy: -0.8 },
+      { t: '有个"搭子" · 但我们都不敢确认关系', dx: -0.4, dy: 0.5 },
+      { t: '我不需要搭子 · 要就直接是对象', dx: 0.8, dy: 0.4 },
     ]},
-  { text: '最能形容你现在状态的是——',
+  { text: '<b>对方连续秒回了你三条消息</b>。你的心理状态是——',
     options: [
-      { t: '吃饭搭子、运动搭子 · 就是没对象',     dhp:-0.6, dfc:-0.1, doa: 0.7, dte: 0.1 },
-      { t: '没搭子也没对象 · 一个人挺好',         dhp: 0.2, dfc:-0.8, doa:-0.9, dte: 0.0 },
-      { t: '有个"搭子" · 都不敢确认关系',         dhp:-0.4, dfc: 0.3, doa: 0.4, dte:-0.4 },
-      { t: '不需要搭子 · 要就是对象',             dhp: 0.8, dfc: 0.4, doa:-0.3, dte: 0.3 },
+      { t: '开心 · 但开始回得慢一点压一压', dx: -0.7, dy: 0.2 },
+      { t: '踏实 · 说明TA重视我', dx: 0.3, dy: 0.7 },
+      { t: '警惕 · 怎么这么闲', dx: 0.5, dy: -0.2 },
+      { t: '无感 · 我都没打算继续', dx: 0, dy: -0.7 },
     ]},
-  { text: '对方连续秒回你三条消息，你的反应——',
+  { text: '<b>前任的新动态</b>你最可能通过什么渠道知道——',
     options: [
-      { t: '开心 · 但回慢一点压一压',             dhp:-0.3, dfc: 0.2, doa: 0.3, dte: 0.5 },
-      { t: '踏实 · 说明TA重视我',                dhp: 0.5, dfc: 0.7, doa:-0.2, dte:-0.4 },
-      { t: '警惕 · 怎么这么闲',                  dhp: 0.2, dfc:-0.3, doa: 0.0, dte: 0.7 },
-      { t: '无感 · 我都没打算继续',              dhp: 0.0, dfc:-0.8, doa:-0.3, dte: 0.3 },
+      { t: '共同朋友告诉我 · 我没主动找', dx: 0.3, dy: 0.2 },
+      { t: '小号/朋友的号看过 · 我不承认', dx: -0.2, dy: 0.95 },
+      { t: '不知道 · 删干净了', dx: 0.5, dy: -0.4 },
+      { t: '我们还在偶尔联系', dx: -0.4, dy: 0.6 },
     ]},
-  { text: '前任的新动态你通常怎么知道——',
+  { text: '<b>朋友跟你吐槽TA对象的一个缺点</b>。你最可能的反应是——',
     options: [
-      { t: '共同朋友告诉我 · 我没找',            dhp: 0.2, dfc: 0.1, doa: 0.2, dte: 0.2 },
-      { t: '小号看的 · 我不承认',                dhp: 0.0, dfc: 0.8, doa:-0.4, dte: 0.6 },
-      { t: '不知道 · 删干净了',                  dhp: 0.5, dfc:-0.4, doa:-0.2, dte: 0.4 },
-      { t: '我们还在偶尔联系',                   dhp:-0.4, dfc: 0.5, doa: 0.4, dte:-0.4 },
+      { t: '"分吧 · 别拖" · 一秒劝分', dx: -0.3, dy: -0.3 },
+      { t: '"再聊聊看" · 觉得缺点总有的', dx: 0.5, dy: 0.4 },
+      { t: '"这个我也受不了" · 投射自己', dx: 0.3, dy: 0.5 },
+      { t: '"具体说说是啥" · 我不评价', dx: 0.2, dy: 0.2 },
     ]},
-  { text: '朋友吐槽TA对象的一个缺点，你会——',
+  { text: '今天突然<b>遇到一个完美的人</b>，TA说"我们慢慢来"，你——',
     options: [
-      { t: '"分吧 · 别拖" · 一秒劝分',           dhp:-0.2, dfc:-0.2, doa: 0.3, dte: 0.3 },
-      { t: '"再聊聊看" · 觉得缺点总有',           dhp: 0.6, dfc: 0.4, doa: 0.2, dte:-0.3 },
-      { t: '"这个我也受不了" · 投射自己',         dhp: 0.3, dfc: 0.2, doa:-0.1, dte: 0.1 },
-      { t: '"具体说说" · 我不评价',               dhp: 0.2, dfc:-0.1, doa: 0.0, dte: 0.4 },
+      { t: '太好了 · 我正怕对方节奏太快', dx: 0.4, dy: 0.3 },
+      { t: '慢多久 · 我有我的时间表', dx: 0.8, dy: 0.7 },
+      { t: '那先看看吧 · 反正也没别的', dx: 0.1, dy: -0.5 },
+      { t: '挺好 · 期间我可以再认识别人吧', dx: -0.8, dy: 0.2 },
     ]},
-  { text: '遇到一个完美的人，TA说"我们慢慢来"，你——',
+  { text: '<b>同龄好友发了婚礼请柬</b>。你第一反应是——',
     options: [
-      { t: '太好了 · 怕对方节奏太快',            dhp: 0.4, dfc:-0.3, doa:-0.4, dte: 0.0 },
-      { t: '慢多久 · 我有时间表',                dhp: 0.8, dfc: 0.6, doa:-0.1, dte: 0.7 },
-      { t: '先看看 · 反正也没别的',              dhp: 0.1, dfc:-0.5, doa:-0.2, dte: 0.0 },
-      { t: '挺好 · 期间我可以再认识别人吧',       dhp:-0.8, dfc: 0.3, doa: 0.7, dte: 0.2 },
+      { t: '算了下红包的数 · 和自己银行卡余额', dx: 0.3, dy: -0.2 },
+      { t: '"这么早？" · 心里OS', dx: -0.3, dy: -0.3 },
+      { t: '开始想自己还有几年时间', dx: 0.7, dy: 0.6 },
+      { t: '开心去喝喜酒 · 顺便看看有没有单身朋友', dx: -0.5, dy: 0.3 },
     ]},
-  { text: '同龄好友发婚礼请柬，你第一反应——',
+  { text: '一段关系里，<b>你最不能忍的是</b>——',
     options: [
-      { t: '算了下红包和卡里余额',                dhp: 0.3, dfc: 0.0, doa: 0.0, dte: 0.5 },
-      { t: '"这么早?" · 心里OS',                dhp:-0.3, dfc:-0.3, doa: 0.0, dte:-0.2 },
-      { t: '开始想自己还有几年',                 dhp: 0.7, dfc: 0.3, doa:-0.2, dte: 0.6 },
-      { t: '开心喝喜酒 · 顺便看看有没有单身朋友', dhp:-0.3, dfc: 0.5, doa: 0.8, dte:-0.2 },
+      { t: '对方比我更想确定关系', dx: -0.7, dy: 0.2 },
+      { t: '对方不够重视我', dx: 0.3, dy: 0.85 },
+      { t: '对方让我承担太多情绪', dx: 0.1, dy: -0.7 },
+      { t: '对方有另一个"搭子"', dx: 0.6, dy: 0.5 },
     ]},
-  { text: '关系里，你最不能忍的是——',
+  { text: '如果现在出现一个人，<b>你最希望TA是</b>——',
     options: [
-      { t: '对方比我更想确定关系',                dhp:-0.6, dfc: 0.2, doa: 0.2, dte:-0.1 },
-      { t: '对方不够重视我',                     dhp: 0.4, dfc: 0.7, doa:-0.3, dte: 0.2 },
-      { t: '对方让我承担太多情绪',                dhp: 0.1, dfc:-0.5, doa:-0.4, dte: 0.4 },
-      { t: '对方有另一个"搭子"',                 dhp: 0.5, dfc: 0.5, doa:-0.2, dte: 0.3 },
+      { t: '能给我稳定感的人', dx: 0.8, dy: 0.5 },
+      { t: '能让我"重新相信爱情"的人', dx: 0.3, dy: 0.9 },
+      { t: '能一起玩不累的人', dx: -0.7, dy: -0.1 },
+      { t: '没有特别期待 · 遇上再说', dx: 0.2, dy: -0.5 },
     ]},
-  { text: '最后一题，测完你最想把结果发给——',
+  { text: '<b>最后一题</b>：测完这个测试 · 你最想把结果发给——',
     options: [
-      { t: '暧昧中的那个人 · 看TA怎么说',         dhp:-0.4, dfc: 0.6, doa: 0.4, dte:-0.2 },
-      { t: '闺蜜/兄弟 · 等TA笑话我',              dhp:-0.1, dfc: 0.3, doa: 0.3, dte:-0.1 },
-      { t: '不会发 · 截图自己看',                dhp: 0.3, dfc:-0.3, doa:-0.5, dte: 0.4 },
-      { t: '谁都不发 · 测着玩',                  dhp: 0.2, dfc:-0.6, doa:-0.2, dte: 0.0 },
+      { t: '暧昧中的那个人 · 看TA怎么说', dx: -0.6, dy: 0.5 },
+      { t: '闺蜜/兄弟 · 等TA笑话我', dx: -0.2, dy: 0.2 },
+      { t: '不会发 · 截个图自己看', dx: 0.4, dy: -0.3 },
+      { t: '谁都不发 · 测着玩而已', dx: 0.2, dy: -0.7 },
     ]},
 ];
 
-/* 状态和逻辑 */
+// 相性矩阵:欧氏距离反算
+function compatScore(a, b) {
+  const dx = a.x - b.x, dy = a.y - b.y;
+  const dist = Math.sqrt(dx*dx + dy*dy);
+  const max = Math.sqrt(8);
+  return Math.round((1 - dist / max) * 100);
+}
+
+function findCompat(meKey) {
+  const me = types.find(t => t.key === meKey);
+  const others = types.filter(t => t.key !== meKey);
+  const scored = others.map(t => ({ ...t, score: compatScore(me, t) }));
+  scored.sort((a, b) => b.score - a.score);
+  return {
+    good: scored.slice(0, 3),
+    bad: scored.slice(-2).reverse()
+  };
+}
+
+/* ========= 状态和流程 ========= */
 let currentQ = 0;
-let total = { hp: 0, fc: 0, oa: 0, te: 0 };
+let totalX = 0, totalY = 0;
+
+// 封面预览小卡
+function renderCoverPreview() {
+  const preview = document.getElementById('coverPreview');
+  const picks = ['EX', 'SAMPLE', 'SOFA', 'BUDDY', 'CPA'];
+  picks.forEach((k, i) => {
+    const div = document.createElement('div');
+    div.className = 'preview-card';
+    div.style.setProperty('--i', i);
+    div.innerHTML = figures[k];
+    preview.appendChild(div);
+  });
+}
+renderCoverPreview();
 
 function startQuiz() {
   document.getElementById('cover').style.display = 'none';
@@ -1185,10 +1385,10 @@ function startQuiz() {
 
 function renderQuestion() {
   const q = questions[currentQ];
-  document.getElementById('qCurrent').textContent = currentQ + 1;
-  document.getElementById('qText').textContent = q.text;
-  document.getElementById('qPill').textContent = `第 ${currentQ + 1} 题`;
-  document.getElementById('progressFill').style.width = `${(currentQ / questions.length) * 100}%`;
+  document.getElementById('qCurrent').textContent = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('qText').innerHTML = q.text;
+  const decors = ['SECTIO I', 'SECTIO II', 'SECTIO III', 'SECTIO IV', 'SECTIO V'];
+  document.getElementById('qProgress').textContent = `HPTI · ${decors[Math.floor(currentQ / 4) % decors.length]}`;
 
   const opts = document.getElementById('options');
   opts.innerHTML = '';
@@ -1196,22 +1396,20 @@ function renderQuestion() {
   q.options.forEach((o, idx) => {
     const btn = document.createElement('button');
     btn.className = 'opt';
-    btn.innerHTML = `<span class="radio"></span><span class="marker">${markers[idx]}</span><span class="opt-text">${o.t}</span>`;
+    btn.innerHTML = `<span class="marker">${markers[idx]}</span><span>${o.t}</span>`;
     btn.onclick = () => answer(o);
     opts.appendChild(btn);
   });
 
-  const card = document.getElementById('qCard');
-  card.style.animation = 'none';
-  void card.offsetWidth;
-  card.style.animation = '';
+  const quiz = document.getElementById('quiz');
+  quiz.classList.remove('fade-in');
+  void quiz.offsetWidth;
+  quiz.classList.add('fade-in');
 }
 
 function answer(opt) {
-  total.hp += opt.dhp;
-  total.fc += opt.dfc;
-  total.oa += opt.doa;
-  total.te += opt.dte;
+  totalX += opt.dx;
+  totalY += opt.dy;
   currentQ++;
   if (currentQ < questions.length) renderQuestion();
   else showLoading();
@@ -1221,78 +1419,47 @@ function showLoading() {
   document.getElementById('quiz').classList.remove('active');
   document.getElementById('loading').classList.add('active');
   const dotsEl = document.getElementById('loadingDots');
-  const phases = ['分析四个维度中','匹配人物卡','计算冷知识','结果即将揭晓'];
+  const phases = ['正在匹配你的人设','正在画你的人物卡','正在算你的冷知识','结果即将揭晓'];
   let i = 0;
   const iv = setInterval(() => {
     i++; if (i >= phases.length) { clearInterval(iv); return; }
-    dotsEl.textContent = phases[i] + '…';
+    dotsEl.textContent = phases[i];
   }, 550);
   setTimeout(showResult, 2300);
 }
 
-function dist4(a, b) {
-  return Math.sqrt((a.hp-b.hp)**2 + (a.fc-b.fc)**2 + (a.oa-b.oa)**2 + (a.te-b.te)**2);
-}
-
 function showResult() {
   const n = questions.length;
+  const avgX = totalX / n * 1.3;
+  const avgY = totalY / n * 1.3;
   const clamp = v => Math.max(-1, Math.min(1, v));
-  const me = {
-    hp: clamp(total.hp / n * 1.5),
-    fc: clamp(total.fc / n * 1.5),
-    oa: clamp(total.oa / n * 1.5),
-    te: clamp(total.te / n * 1.5),
-  };
+  const myX = clamp(avgX);
+  const myY = clamp(avgY);
 
   let best = null, bestDist = Infinity;
   types.forEach(t => {
-    const d = dist4(t, me);
+    const d = Math.sqrt((t.x - myX) ** 2 + (t.y - myY) ** 2);
     if (d < bestDist) { bestDist = d; best = t; }
   });
 
   const t = best;
-  document.getElementById('rFigure').innerHTML = figures[t.key] || '';
+  document.getElementById('rCode').textContent = t.code;
+  document.getElementById('rFigure').innerHTML = figures[t.key];
+  document.getElementById('rTypeCode').textContent = `№ ${t.code.split('-')[1]}`;
   document.getElementById('rName').textContent = t.zh;
   document.getElementById('rNameEn').textContent = t.en;
-  document.getElementById('rSlogan').innerHTML = '<span class="slogan-mark">"</span>' + t.slogan + '<span class="slogan-mark">"</span>';
+  document.getElementById('rSlogan').textContent = t.slogan;
   document.getElementById('rAnalysis').innerHTML = t.analysis;
+  document.getElementById('rAxisX').textContent = t.axis[0];
+  document.getElementById('rAxisY').textContent = t.axis[1];
   document.getElementById('rRarity').textContent = `稀有度 · ${t.rarity}`;
-  document.getElementById('rRarityStat').textContent = t.rarity;
   document.getElementById('rPercent').textContent = t.percent;
   document.getElementById('rSameType').textContent = (Math.floor(Math.random() * 15000) + 3000).toLocaleString();
-  const serial = String(Math.floor(Math.random() * 99999)).padStart(5, '0');
-  document.getElementById('rSerial').textContent = serial;
-  document.getElementById('rSerial2').textContent = serial;
+  document.getElementById('rSerial').textContent = String(Math.floor(Math.random() * 99999)).padStart(5, '0');
   document.getElementById('rEasterEgg').textContent = t.egg;
   document.getElementById('hookType').textContent = t.zh;
 
-  const letters = t.code.split('');
-  document.getElementById('rFourCode').innerHTML = letters.map(l => `<span class="letter">${l}</span>`).join('');
-
-  const dims = [
-    { leftL: 'H', rightL: 'P', val: me.hp, leftName: '婚向', rightName: '玩向' },
-    { leftL: 'F', rightL: 'C', val: me.fc, leftName: '热 · 主动', rightName: '冷 · 被动' },
-    { leftL: 'O', rightL: 'A', val: me.oa, leftName: '群 · 多线', rightName: '独 · 单线' },
-    { leftL: 'T', rightL: 'E', val: me.te, leftName: '算 · 精密', rightName: '感 · 直觉' },
-  ];
-  const dimRows = document.getElementById('dimRows');
-  dimRows.innerHTML = '';
-  dims.forEach(d => {
-    const percent = ((1 + d.val) / 2) * 100;
-    const leftActive = d.val > 0;
-    const row = document.createElement('div');
-    row.className = 'dim-row';
-    row.innerHTML = `
-      <div class="dim-side ${leftActive ? 'active' : ''}">${d.leftL}</div>
-      <div class="dim-bar-wrap">
-        <div class="dim-bar"><div class="dim-fill" style="width:${percent}%"></div></div>
-        <div class="dim-label-row"><span>${d.leftName}</span><span>${d.rightName}</span></div>
-      </div>
-      <div class="dim-side ${!leftActive ? 'active' : ''}">${d.rightL}</div>
-    `;
-    dimRows.appendChild(row);
-  });
-
+  // 证据清单
   const eList = document.getElementById('evidenceList');
   eList.innerHTML = '';
   t.evidence.forEach(e => {
@@ -1301,30 +1468,26 @@ function showResult() {
     eList.appendChild(li);
   });
 
-  const others = types.filter(x => x.code !== t.code);
-  const maxD = Math.sqrt(16);
-  const scored = others.map(x => ({ ...x, score: Math.round((1 - dist4(t, x) / maxD) * 100) }));
-  scored.sort((a, b) => b.score - a.score);
-  const good = scored.slice(0, 3);
-  const bad = scored.slice(-2).reverse();
-
+  // 相性图谱
+  const compat = findCompat(t.key);
   const compatList = document.getElementById('compatList');
   compatList.innerHTML = '';
-  good.forEach(c => {
+  compat.good.forEach(c => {
     const r = document.createElement('div');
     r.className = 'compat-row good';
-    r.innerHTML = `<span class="tag"><span class="mini-fig">${figures[c.key] || ''}</span>${c.zh}<span class="mini-code">${c.code}</span></span><span class="score">+${c.score}%</span>`;
+    r.innerHTML = `<span class="tag"><span class="mini-fig">${figures[c.key]}</span> ${c.zh}</span><span class="score">+${c.score}%</span>`;
     compatList.appendChild(r);
   });
-  bad.forEach(c => {
+  compat.bad.forEach(c => {
     const r = document.createElement('div');
     r.className = 'compat-row bad';
-    r.innerHTML = `<span class="tag"><span class="mini-fig">${figures[c.key] || ''}</span>${c.zh}<span class="mini-code">${c.code}</span></span><span class="score">${c.score}%</span>`;
+    r.innerHTML = `<span class="tag"><span class="mini-fig">${figures[c.key]}</span> ${c.zh}</span><span class="score">${c.score}%</span>`;
     compatList.appendChild(r);
   });
 
   document.getElementById('loading').classList.remove('active');
   document.getElementById('result').classList.add('active');
+  document.getElementById('result').classList.add('fade-in');
   window.scrollTo(0, 0);
 }
 
